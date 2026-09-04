@@ -25,7 +25,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container nav-layout">
           <a className="wordmark" href="#top" aria-label="Teryn Kum, home">
-            TK
+            Teryn Kum
           </a>
           <nav aria-label="On this page">
             <ul className="nav-list">
