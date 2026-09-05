@@ -1,3 +1,5 @@
+import InteractiveHero from "@/components/InteractiveHero";
+  
 const caseStudies = [
   {
     number: "01",
@@ -44,20 +46,7 @@ export default function Home() {
       </header>
 
       <main id="main-content">
-        <section id="top" className="hero container" aria-labelledby="hero-title">
-          <p className="eyebrow">UX Engineer · Designer · Systems thinker</p>
-          <h1 id="hero-title">
-            I design in the space where people and technology meet.
-          </h1>
-          <p className="hero-copy">
-            I turn complex problems into useful, inclusive experiences—then
-            help bring them to life in the browser.
-          </p>
-          <a className="text-link" href="#work">
-            Explore selected work <span aria-hidden="true">↓</span>
-          </a>
-        </section>
-
+        <InteractiveHero />
         <section id="work" className="section container" aria-labelledby="work-title">
           <div className="section-heading">
             <p className="eyebrow">Selected work</p>
