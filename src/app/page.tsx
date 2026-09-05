@@ -1,19 +1,30 @@
 import InteractiveHero from "@/components/InteractiveHero";
+import CaseStudy from "@/components/CaseStudy";
   
 const caseStudies = [
   {
-    number: "01",
-    title: "Making complex workflows feel simple",
+    title: "Fluent Theme Designer",
     summary:
-      "A product design case study exploring how research, prototyping, and close engineering partnership made a critical workflow easier to navigate.",
+      "Figma plugin that applies color science to generate consistent and accessible themes for UI, helping designers and developers create inclusive experiences.",
     disciplines: ["Product strategy", "Interaction design", "Prototyping"],
+    image: "/Images/Case Studies/fluent-magazine-cover.svg",
+    imageAlt: "Screenshot of the Fluent Theme Designer app, showing a dark-themed interface with a sidebar and a main content area.",
   },
   {
-    number: "02",
-    title: "Building a more inclusive design system",
+    title: "Editorial Output Prototype",
     summary:
       "An accessibility-led systems project that brought designers and developers together around reusable, resilient patterns.",
     disciplines: ["Design systems", "Accessibility", "Front-end"],
+    image: "/Images/Case Studies/editorial-magazine-cover.svg",
+    imageAlt: "Screenshot of the Editorial Output Prototype app, showing a light-themed interface with a sidebar and a main content area.",
+  },
+  {
+    title: "Fluent Emoji Website",
+    summary:
+      "A cross-functional redesign that translated customer insights into a clearer, faster path from first visit to confident product use.",
+    disciplines: ["UX research", "Service design", "UX engineering"],
+    image: "/Images/Case Studies/fluent-emoji-magazine-cover.svg",
+    imageAlt: "Screenshot of the Fluent Emoji Website, showing a grid of emoji.",
   },
 ];
 
@@ -52,23 +63,9 @@ export default function Home() {
             <p className="eyebrow">Selected work</p>
             <h2 id="work-title">Case studies</h2>
           </div>
-          <div className="case-grid">
+          <div className="grid grid-cols-3 gap-5 max-[64rem]:grid-cols-2 max-[46rem]:grid-cols-1">
             {caseStudies.map((study) => (
-              <article className="case-card" key={study.number}>
-                <p className="case-number" aria-hidden="true">
-                  {study.number}
-                </p>
-                <h3>{study.title}</h3>
-                <p>{study.summary}</p>
-                <ul className="tag-list" aria-label="Disciplines">
-                  {study.disciplines.map((discipline) => (
-                    <li key={discipline}>{discipline}</li>
-                  ))}
-                </ul>
-                <span className="case-link">
-                  Case study coming soon <span aria-hidden="true">↗</span>
-                </span>
-              </article>
+              <CaseStudy key={study.title} {...study} />
             ))}
           </div>
         </section>
