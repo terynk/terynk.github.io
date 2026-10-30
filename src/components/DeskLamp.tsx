@@ -1,175 +1,77 @@
 "use client";
 
+import { useId } from "react";
+
 type DeskLampProps = {
-  rotation: number;
-  mobile?: boolean;
+  isOn: boolean;
+  onToggle: () => void;
 };
 
-export default function DeskLamp({
-  rotation,
-  mobile = false,
-}: DeskLampProps) {
+const pleats = [15, 30, 45, 60, 75, 90, 105, 118];
+const ribs = [
+  "M41 230 Q170 245 299 230",
+  "M45 210 Q170 225 295 210",
+  "M53 190 Q170 205 287 190",
+  "M67 170 Q170 185 273 170",
+  "M88 150 Q170 165 252 150",
+  "M41 260 Q170 275 299 260",
+  "M45 280 Q170 295 295 280",
+  "M53 300 Q170 315 287 300",
+  "M67 320 Q170 335 273 320",
+];
+
+export default function DeskLamp({ isOn, onToggle }: DeskLampProps) {
+  const gradientId = useId();
+
   return (
-    <div
-      className={
-        mobile
-          ? "pointer-events-none relative h-[300px] w-[260px]"
-          : "pointer-events-none absolute right-[3vw] top-[calc(43%-84px)] z-30 hidden h-[300px] w-[260px] lg:block"
-      }
-      aria-hidden="true"
+    <button
+      type="button"
+      className="pendant-button"
+      onClick={onToggle}
+      aria-label="Paper lantern"
+      aria-pressed={isOn}
+      aria-describedby={`${gradientId}-hint`}
     >
-      {/* Entire lamp */}
-      <div className="relative h-full w-full">
-
-        {/* Base */}
-        <div
-          className="
-            absolute
-            bottom-[15px]
-            right-[45px]
-            h-[18px]
-            w-[145px]
-            rounded-full
-            bg-[#B71818]
-          "
-        />
-
-        {/* Base shadow */}
-        <div
-          className="
-            absolute
-            bottom-[5px]
-            right-[35px]
-            h-[10px]
-            w-[165px]
-            rounded-full
-            bg-black/10
-            blur-md
-          "
-        />
-
-        {/* Rear arm */}
-        <div
-          className="
-            absolute
-            bottom-[30px]
-            right-[105px]
-            h-[130px]
-            w-[14px]
-            origin-bottom
-            rotate-[15deg]
-            rounded-full
-            bg-[#B71818]
-          "
-        />
-
-        {/* Upper arm */}
-        <div
-          className="
-            absolute
-            right-[78px]
-            top-[144px]
-            h-[14px]
-            w-[115px]
-            origin-right
-            rotate-[38deg]
-            rounded-full
-            bg-[#B71818]
-          "
-        />
-
-        {/* Lower joint */}
-        <div
-          className="
-            absolute
-            bottom-[135px]
-            right-[64px]
-            h-[28px]
-            w-[28px]
-            rounded-full
-            bg-[#B71818]
-          "
-        />
-
-        {/* Lamp head */}
-        <div
-          className="
-            absolute
-            left-[2px]
-            top-[-1px]
-            h-[110px]
-            w-[170px]
-            origin-[53%_73%]
-            will-change-transform
-          "
-          style={{
-            transform: `rotate(${rotation}deg) scaleX(-1)`,
-          }}
-        >
-          {/* Shade */}
-          <svg
-            viewBox="0 0 180 120"
-            className="h-full w-full overflow-visible"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {/* Shade */}
-            <path
-              d="
-                M25 20
-                C30 10 45 5 60 5
-                H155
-                C166 5 174 13 170 23
-                L140 100
-                C137 108 130 113 120 113
-                H65
-                C54 113 47 107 44 98
-                Z
-              "
-              fill="#B71818"
-            />
-
-            {/* Shade highlight */}
-            <path
-              d="M48 20 H150"
-              stroke="#D52A2A"
-              strokeWidth="5"
-              strokeLinecap="round"
-              opacity="0.65"
-            />
-
-            {/* Inner shade */}
-            <path
-              d="
-                M45 85
-                H145
-                L137 108
-                H55
-                Z
-              "
-              fill="#6F0D0D"
-              opacity="0.8"
-            />
-
-            {/* Bulb */}
-            <circle
-              cx="95"
-              cy="88"
-              r="10"
-              fill="#FFF4D6"
-            />
-
-            {/* Bulb glow */}
-            <circle
-              cx="95"
-              cy="88"
-              r="17"
-              fill="#FFF4D6"
-              opacity="0.22"
-            />
-          </svg>
-        </div>
-      </div>
-    </div>
+      <svg viewBox="0 0 340 400" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id={`${gradientId}-off`} cx="45%" cy="35%" r="60%">
+            <stop offset="0%" stopColor="#FFFDF8" />
+            <stop offset="60%" stopColor="#F4ECE1" />
+            <stop offset="100%" stopColor="#E2D4C1" />
+          </radialGradient>
+          <radialGradient id={`${gradientId}-on`} cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stopColor="#FFFDF5" />
+            <stop offset="25%" stopColor="#FFDAA3" />
+            <stop offset="65%" stopColor="#FF8A30" />
+            <stop offset="100%" stopColor="#E04C00" />
+          </radialGradient>
+        </defs>
+        <path d="M170 0V110" stroke="#8C684D" strokeWidth="2.5" />
+        <rect x="162" y="104" width="16" height="11" rx="2" fill="#2B1C13" stroke="#593D2B" strokeWidth="1.5" />
+        {[false, true].map((lit) => (
+          <g key={String(lit)} className={`lantern-globe ${lit ? "lantern-on" : "lantern-off"}`}>
+            <circle cx="170" cy="245" r="130" fill={`url(#${gradientId}-${lit ? "on" : "off"})`} stroke={lit ? "#FF9D42" : "#CFC1AF"} strokeWidth="2" />
+            <g stroke={lit ? "#FFD8B3" : "#D4C4B0"} opacity={lit ? 0.4 : 0.8}>
+              {pleats.map((radius) => (
+                <ellipse key={radius} cx="170" cy="245" rx="130" ry={radius} />
+              ))}
+            </g>
+            <g stroke={lit ? "#FFE2C7" : "#E3D5C3"} opacity={lit ? 0.45 : 1}>
+              {ribs.map((path) => <path key={path} d={path} />)}
+            </g>
+            <g stroke={lit ? "#FF9D42" : "#CBB9A3"} strokeWidth="2" opacity={lit ? 0.5 : 1}>
+              <path d="M170 115C100 115 100 375 170 375" />
+              <path d="M170 115C240 115 240 375 170 375" />
+              <path d="M170 115V375" />
+            </g>
+            <g fill={lit ? "#3D1A0A" : "#3D2A1E"}>
+              <ellipse cx="170" cy="115" rx="22" ry="6" />
+              <ellipse cx="170" cy="375" rx="22" ry="6" />
+            </g>
+          </g>
+        ))}
+      </svg>
+      <span className="lamp-hint" id={`${gradientId}-hint`}>Click to turn {isOn ? "off" : "on"}</span>
+    </button>
   );
 }

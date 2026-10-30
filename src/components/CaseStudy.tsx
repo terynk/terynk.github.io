@@ -1,60 +1,97 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useId, useRef, useState } from "react";
 
 type CaseStudyProps = {
-	title: string;
-	image?: string;
-	imageAlt?: string;
+  title: string;
+  masthead: string;
+  category: string;
+  image: string;
+  imageAlt: string;
+  summary: string;
+  highlights: string[];
+  subtitle: string;
+  body: string;
+  details: string[];
+  barcode: string;
+  accent: "pink" | "teak" | "red";
 };
 
-export default function CaseStudy({
-	title,
-	image,
-	imageAlt,
-}: CaseStudyProps) {
-	return (
-		<article
-			className="group relative aspect-[17/22] overflow-hidden rounded-sm shadow-[0_0.5rem_1.5rem_rgb(31_39_34_/_8%)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_1.5rem_3.5rem_rgb(31_39_34_/_16%)]"
-			aria-label={title}
-		>
-			<div className="relative size-full overflow-hidden">
-				{image ? (
-					<Image
-						className="object-cover"
-						src={image}
-						alt={imageAlt ?? ""}
-						fill
-						sizes="(max-width: 46rem) 100vw, (max-width: 64rem) 50vw, 33vw"
-					/>
-				) : (
-					<div className="flex size-full flex-col justify-between bg-[#ebe9e3] p-7">
-					<span className="text-[0.65rem] font-bold tracking-[0.16em] text-[var(--accent)] uppercase">
-						Case Study
-					</span>
-					<h3 className="max-w-[10ch] text-[clamp(2rem,3vw,3rem)] leading-[0.95] tracking-[-0.04em]">
-						{title}
-					</h3>
-					</div>
-				)}
-			</div>
+export default function CaseStudy(study: CaseStudyProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
-			<div
-				className="pointer-events-none absolute top-0 right-0 z-10 size-16 origin-top-right scale-0 rotate-[-6deg] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:rotate-0"
-				aria-hidden="true"
-			>
-				<span
-					className="absolute inset-0 bg-white"
-					style={{
-						clipPath: 'path("M -4 -4 H 64 V 64 C 48 59 20 54 -4 -4 Z")',
-					}}
-				/>
-				<span
-					className="absolute inset-0 bg-[linear-gradient(135deg,#fff_0%,#fff_42%,#e1e3e6_78%,#f8f9fa_100%)] [filter:drop-shadow(-0.18rem_0.25rem_0.3rem_rgb(31_39_34_/_18%))]"
-					style={{
-						clipPath:
-							'path("M 0 0 C 16 2 18 36 64 64 C 46 51 28 58 14 50 C 5 39 3 16 0 0 Z")',
-					}}
-				/>
-			</div>
-		</article>
-	);
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  return (
+    <>
+      <article className={`magazine-card accent-${study.accent}`}>
+        <div className="magazine-masthead">
+          <h3>{study.masthead}</h3>
+          <p className="magazine-category">{study.category}</p>
+        </div>
+        <div className="magazine-art">
+          <Image src={study.image} alt={study.imageAlt} fill unoptimized sizes="(max-width: 767px) 100vw, 33vw" />
+        </div>
+        <ul className="cover-highlights">
+          {study.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+        </ul>
+        <div className="magazine-footer">
+          <div>
+            <span className="case-label">Case study</span>
+            <button type="button" className="read-article" onClick={() => setIsOpen(true)} aria-label={`Read article: ${study.title}`} aria-haspopup="dialog">
+              Read Article <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div className="barcode" aria-hidden="true"><div className="barcode-strip" /><span>{study.barcode}</span></div>
+        </div>
+      </article>
+      <dialog
+        ref={dialogRef}
+        className="reader-dialog"
+        aria-labelledby={titleId}
+        onClose={() => setIsOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            const bounds = event.currentTarget.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+              setIsOpen(false);
+            }
+          }
+        }}
+      >
+        <div className="reader-content">
+          <button type="button" className="reader-close" onClick={() => setIsOpen(false)} autoFocus>Close <span aria-hidden="true">×</span></button>
+          <header className="reader-heading">
+            <h2 id={titleId}>{study.title}</h2>
+            <p>{study.subtitle}</p>
+          </header>
+          <div className="reader-art"><Image src={study.image} alt={study.imageAlt} fill unoptimized sizes="(max-width: 768px) 90vw, 800px" /></div>
+          <p>{study.body}</p>
+          <h3>Key Engineering Highlights</h3>
+          <ul>{study.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+          <footer className="reader-footer">
+            <button type="button" className="btn-pill" onClick={() => setIsOpen(false)}>Close Article</button>
+            <span>Teryn Kum Engineering Case Study</span>
+          </footer>
+        </div>
+      </dialog>
+    </>
+  );
 }
