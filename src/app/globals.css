@@ -36,7 +36,7 @@ section { scroll-margin-top: 5.5rem; }
 .container { width: min(100% - 6rem, 77rem); margin-inline: auto; }
 .skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 100; padding: .65rem 1rem; transform: translateY(-160%); color: var(--espresso); background: var(--linen); font-weight: 700; }
 .skip-link:focus { transform: none; }
-.site-header { position: sticky; top: 0; z-index: 40; color: white; background: var(--espresso); border-bottom: solid 1px #FBF9F5;}
+.site-header { position: sticky; top: 0; z-index: 40; color: white; background: var(--espresso); border-bottom: solid 1px #544237;}
 .nav-layout, .header-controls, .nav-list, .footer-layout { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .nav-layout { min-height: 5rem; padding-block: .9rem; }
 .wordmark { display: inline-flex; align-items: center; gap: .75rem; flex-shrink: 0; font: 700 1.875rem/1.2 var(--font-playfair), Georgia, serif; letter-spacing: -.04em; text-decoration: none; }
@@ -71,9 +71,14 @@ main, .site-footer { position: relative; z-index: 10; }
 .hero h1 { max-width: 13.5ch; font-size: clamp(3rem, 5.4vw, 4.5rem); line-height: 1.05; }
 .hero-copy { max-width: 36rem; margin-block: 2rem; font-size: 1.125rem; font-weight: 300; color: #fbf9f5d9; }
 .hero .btn-pill, .contact-form .btn-pill { padding: .9rem 2rem; font-size: .875rem; }
-.hero-blob { position: absolute; width: 24rem; height: 24rem; pointer-events: none; filter: blur(40px); }
-.hero-blob-pink { top: -4rem; left: -4rem; border-radius: 60% 40% 70% 30% / 40% 50% 60% 50%; background: rgb(var(--ambient-pink) / .25); }
-.hero-blob-teak { bottom: 2.5rem; right: 25%; border-radius: 30% 70% 50% 50% / 50% 30% 70% 50%; background: rgb(var(--ambient-amber) / .2); }
+.hero-blob { position: absolute; width: 24rem; height: 24rem; pointer-events: none; filter: blur(40px); animation: hero-orb-float 30s ease-in-out infinite alternate; }
+.hero-blob-pink { --orb-travel: 44vw; --orb-travel-y: 5rem; top: -4rem; left: -4rem; border-radius: 60% 40% 70% 30% / 40% 50% 60% 50%; background: rgb(var(--ambient-pink) / .25); animation-delay: -10s; }
+.hero-blob-teak { --orb-travel: 25vw; --orb-travel-y: -5rem; bottom: 2.5rem; right: 25%; border-radius: 30% 70% 50% 50% / 50% 30% 70% 50%; background: rgb(var(--ambient-amber) / .2); animation-duration: 36s; animation-delay: -20s; animation-direction: alternate-reverse; }
+@keyframes hero-orb-float {
+  from { transform: translate(0, 0); }
+  50% { transform: translate(calc(var(--orb-travel) / 2), calc(var(--orb-travel-y) / -2)); }
+  to { transform: translate(var(--orb-travel), var(--orb-travel-y)); }
+}
 .pendant { position: relative; align-self: stretch; display: flex; justify-content: center; align-items: flex-start; min-width: 0; }
 .pendant-button { position: relative; z-index: 2; display: block; width: min(100%, 24rem); padding: 0 0 1rem; border: 0; background: none; color: var(--linen); }
 .pendant-button svg { display: block; width: 100%; filter: drop-shadow(0 20px 20px #0003); }
@@ -88,15 +93,16 @@ main, .site-footer { position: relative; z-index: 10; }
 .pendant-cream-glow { opacity: calc(1 - var(--glow)); width: 27rem; height: 27rem; background: radial-gradient(circle at 50% 45%, #fdf5e629, #f4ece114 40%, transparent 70%); }
 .section { padding-block: clamp(4rem, 6vw, 6rem); }
 .section-glow { --orb-color: var(--ambient-pink); --orb-companion: var(--ambient-amber); position: relative; height: var(--section-gap); pointer-events: none; opacity: .8; }
-.section-glow::before, .section-glow::after { --orb-drift-x: 1.25rem; --orb-drift-y: -1rem; content: ""; position: absolute; top: 40%; left: 28%; width: clamp(10rem, 36vw, 32rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, rgb(var(--orb-color) / .3), rgb(var(--orb-color) / .12) 40%, transparent 100%); transform: translate(-50%, -50%); animation: orb-float 18s ease-in-out infinite alternate; }
-.section-glow::after { --orb-color: var(--orb-companion); --orb-drift-x: -1rem; --orb-drift-y: .75rem; top: 65%; left: 72%; width: clamp(9rem, 28vw, 26rem); animation-duration: 24s; animation-delay: -8s; animation-direction: alternate-reverse; }
+.section-glow::before, .section-glow::after { --orb-travel: 44vw; --orb-travel-y: -5rem; content: ""; position: absolute; top: 40%; left: 28%; width: clamp(10rem, 36vw, 32rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, rgb(var(--orb-color) / .3), rgb(var(--orb-color) / .12) 40%, transparent 100%); transform: translate(-50%, -50%); animation: orb-float 28s ease-in-out infinite alternate; }
+.section-glow::after { --orb-color: var(--orb-companion); --orb-travel: -44vw; --orb-travel-y: 4rem; top: 65%; left: 72%; width: clamp(9rem, 28vw, 26rem); animation-duration: 20s; animation-delay: -18s; }
 .section-glow-amber { --orb-color: var(--ambient-amber); --orb-companion: var(--ambient-pink); }
-.section-glow-amber::before { top: 60%; animation-delay: -6s; }
-.section-glow-amber::after { top: 30%; }
-.section-glow-blend::before { top: 30%; animation-delay: -12s; }
-.section-glow-blend::after { top: 60%; animation-delay: -16s; }
+.section-glow-amber::before { --orb-travel: -44vw; --orb-travel-y: -4rem; top: 60%; left: 72%; animation-duration: 32s; animation-delay: -6s; }
+.section-glow-amber::after { --orb-travel: 44vw; --orb-travel-y: 5rem; top: 30%; left: 28%; animation-duration: 38s; }
+.section-glow-blend::before { --orb-travel-y: 5rem; top: 30%; animation-duration: 30s; animation-delay: -12s; }
+.section-glow-blend::after { --orb-travel-y: -4rem; top: 60%; animation-duration: 34s; animation-delay: -16s; }
 @keyframes orb-float {
-  to { transform: translate(calc(-50% + var(--orb-drift-x)), calc(-50% + var(--orb-drift-y))); }
+  50% { transform: translate(calc(-50% + var(--orb-travel) / 2), calc(-50% - var(--orb-travel-y) / 2)); }
+  to { transform: translate(calc(-50% + var(--orb-travel)), calc(-50% + var(--orb-travel-y))); }
 }
 .section-heading > p:last-child { margin-top: 1.25rem; color: #fbf9f5cc; font-size: 1.125rem; font-weight: 300; }
 .work-heading { max-width: 48rem; margin: 0 auto 5rem; text-align: center; }
