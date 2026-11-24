@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,9 +8,10 @@ export const metadata: Metadata = {
     "UX engineering case studies focused on thoughtful, accessible digital experiences.",
 };
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -29,7 +30,7 @@ const syne = Syne({
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body className={`${playfair.variable} ${jakarta.variable} ${syne.variable}`}>{children}</body>
+      <body className={`${fraunces.variable} ${jakarta.variable} ${syne.variable}`}>{children}</body>
     </html>
   );
 }
