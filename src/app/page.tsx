@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import InteractiveHero from "@/components/InteractiveHero";
 import CaseStudy from "@/components/CaseStudy";
 import ReadingNook from "@/components/ReadingNook";
+import PersonalShelf from "@/components/PersonalShelf";
 import WorkCarousel from "@/components/WorkCarousel";
 import useScrollReveal from "@/hooks/useScrollReveal";
 import { caseStudies } from "@/data/caseStudies";
@@ -127,9 +128,9 @@ export default function Home() {
           </button>
         </nav>
         <nav aria-label="On this page" className="floating-nav pointer-events-auto hidden w-full max-w-2xl items-center justify-between gap-3 rounded-full border border-walnut-800/15 bg-walnut-800/20 px-5 py-2.5 backdrop-blur-md transition-all duration-300 md:flex dark:border-plaster/15 dark:bg-plaster/10">
-          <a href="#intro" aria-label="Teryn Kum, home" className="group flex shrink-0 items-center gap-2">
+          <a href="#intro" aria-label="Home" className="group flex shrink-0 items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-vermilion font-serif text-sm font-bold text-white shadow-md transition-transform group-hover:scale-105">TK</span>
-            <span className="hidden font-serif text-sm font-bold tracking-tight text-walnut-800 sm:inline-block dark:text-plaster">Teryn Kum</span>
+            <span className="hidden font-serif text-sm font-bold tracking-tight text-walnut-800 sm:inline-block dark:text-plaster">Home</span>
           </a>
           <div className="flex items-center gap-1 text-xs font-semibold sm:gap-4 sm:text-sm">
             {sections.map((section) => <a key={section} href={`#${section.toLowerCase()}`} aria-current={activeSection === section.toLowerCase() ? "location" : undefined} onClick={() => setActiveSection(section.toLowerCase())} className="section-nav-link nav-link rounded-full px-3.5 py-1.5 text-walnut-800 transition hover:bg-walnut-600/10 hover:text-vermilion dark:text-plaster dark:hover:bg-plaster/10 dark:hover:text-coral">{section}</a>)}
@@ -168,17 +169,17 @@ export default function Home() {
             <ReadingNook onNotify={setToast} />
             <div className="space-y-8 lg:col-span-7">
               <div data-scroll-reveal>
-                <p className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion uppercase">The Reading Nook &amp; Teak Bookshelf</p>
-                <h2 id="about-title" className="font-serif text-3xl leading-tight font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Blending tactile craftsmanship with scalable software design systems.</h2>
+                <p className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion uppercase">The person behind the work</p>
+                <h2 id="about-title" className="font-serif text-3xl leading-tight font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Making things, on screen and off.</h2>
               </div>
               <div data-scroll-reveal className="space-y-4 text-base leading-relaxed font-normal text-walnut-800/80 dark:text-plaster/80">
                 <p>Hi, I&apos;m <strong>Teryn Kum</strong>! I&apos;m a UX Engineer at Microsoft and a part of the Fluent Design Language Team. I studied Software Engineering at the University of California, Irvine, graduating in 2024.</p>
-                <p>Outside of engineering and building accessible design tools, I draw immense inspiration from mid-century modern architecture and product designs. I believe digital space, much like architecture, should be tactile, intuitive, and welcoming.</p>
+                <p>Away from the keyboard, I make time for crochet, knitting, and origami, or unwind with a book or a favorite show. I draw inspiration from mid-century architecture and product design, and believe digital spaces should feel just as tactile, intuitive, and welcoming.</p>
               </div>
               <div data-scroll-reveal className="space-y-6 rounded-3xl border-2 border-oak/30 bg-teak/10 p-6 dark:bg-walnut-800/40">
                 <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-walnut-800 dark:text-plaster">
                   <svg className="h-5 w-5 shrink-0 text-vermilion" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                  Bookshelf of Skills &amp; Ceramic Coasters
+                  What I bring to the work
                 </h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {skills.map((skill) => <div key={skill.title} className={`rounded-2xl border-l-8 ${skill.color} bg-plaster p-4 shadow-sm dark:bg-walnut-800`}><h4 className={`mb-1 font-serif text-sm font-bold ${skill.text}`}>{skill.title}</h4><p className="text-xs text-stone-600 dark:text-stone-300">{skill.description}</p></div>)}
@@ -186,10 +187,11 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <PersonalShelf />
         </section>
 
         <section id="contact" aria-labelledby="contact-title" className="relative mx-auto max-w-5xl px-4 py-24 sm:px-8">
-          <div className="relative overflow-hidden rounded-[44px] border-4 border-oak/50 bg-linear-to-br from-plaster via-plaster-dark to-stone-200 p-8 shadow-2xl sm:p-14 dark:from-walnut-800 dark:via-walnut-800 dark:to-walnut-900">
+          <div className="relative overflow-hidden rounded-[44px] border-4 border-oak/50 bg-linear-to-br from-plaster via-plaster-dark to-stone-200 p-8 sm:p-14 dark:from-walnut-800 dark:via-walnut-800 dark:to-walnut-900">
             <div className="absolute top-6 right-8 hidden opacity-80 sm:block" aria-hidden="true">
               <svg className="h-16 w-16 text-walnut-800 dark:text-plaster" viewBox="0 0 100 100" fill="currentColor" focusable="false">
                 <ellipse cx="50" cy="80" rx="40" ry="10" fill="#D9C7B6" /><path d="M25,30 L75,30 L70,75 C70,78 65,80 50,80 C35,80 30,78 30,75 Z" fill="#E8DCCF" /><ellipse cx="50" cy="30" rx="25" ry="6" fill="#2A1A14" /><path d="M72,38 C82,38 82,62 70,62" fill="none" stroke="#E8DCCF" strokeWidth="6" /><path d="M45,18 Q40,10 45,5M55,20 Q60,12 55,6" fill="none" stroke="#E63926" strokeWidth="2" strokeLinecap="round" />
@@ -229,7 +231,6 @@ export default function Home() {
               </form>
             </div>
           </div>
-          <div data-scroll-reveal className="mx-auto mt-6 flex max-w-lg justify-around px-8" aria-hidden="true"><div className="h-16 w-10 rounded-b-xl border-t-4 border-warmblue-dark bg-warmblue shadow-xl" /><div className="h-16 w-10 rounded-b-xl border-t-4 border-warmblue-dark bg-warmblue shadow-xl" /></div>
           <footer data-scroll-reveal className="mt-16 space-y-4 text-center">
             <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-xs">
               {[
