@@ -3,7 +3,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import InteractiveHero from "@/components/InteractiveHero";
 import CaseStudy from "@/components/CaseStudy";
-import ReadingNook from "@/components/ReadingNook";
 import PersonalShelf from "@/components/PersonalShelf";
 import WorkCarousel from "@/components/WorkCarousel";
 import useScrollReveal from "@/hooks/useScrollReveal";
@@ -17,16 +16,35 @@ const filters = [
   { value: "Website", label: "Websites" },
 ];
 const skills = [
-  { title: "01. Design Tokens & Systems", description: "Design tokens, accessible component libraries, dynamic themes, and production UI systems.", color: "border-vermilion", text: "text-vermilion" },
-  { title: "02. Figma Automation", description: "Figma plugins, component workflows, and tools that connect design intent to code.", color: "border-warmblue", text: "text-warmblue dark:text-warmblue-soft" },
-  { title: "03. Frontend Prototyping", description: "React components, TypeScript, expressive layouts, and interactive prototypes.", color: "border-coral", text: "text-vermilion-hover dark:text-coral-light" },
-  { title: "04. Accessible Engineering", description: "A11y compliant systems, color contrast, keyboard interactions, and inclusive experiences.", color: "border-oak", text: "text-oak dark:text-oak-soft" },
+  { title: "01. Design systems that scale", description: "I turn design decisions into reusable tokens, components, and dynamic themes, keeping experiences consistent from Figma to production.", color: "border-l-vermilion", text: "text-vermilion-hover dark:text-coral-light" },
+  { title: "02. Tools that connect design & code", description: "I build Figma plugins and automate component workflows to reduce repetitive work and make design intent easier to carry into code.", color: "border-l-warmblue", text: "text-warmblue dark:text-warmblue-soft" },
+  { title: "03. Prototypes that make ideas tangible", description: "I use React and TypeScript to turn concepts into working interactions, so the details can be explored in the browser, not just on a canvas.", color: "border-l-coral", text: "text-vermilion-hover dark:text-coral-light" },
+  { title: "04. Accessibility from the start", description: "I build color contrast, keyboard interactions, and light and dark theme support into the experience, rather than treating them as finishing touches.", color: "border-l-oak", text: "text-walnut-800 dark:text-oak-soft" },
 ];
-const emailAddress = "teryn@kum.design";
 
 function subscribeToTheme(onChange: () => void) {
   window.addEventListener("portfolio-theme-change", onChange);
   return () => window.removeEventListener("portfolio-theme-change", onChange);
+}
+
+function ThemeToggle({ isDark, onToggle }: { isDark: boolean; onToggle: () => void }) {
+  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+
+  return (
+    <button type="button" onClick={onToggle} aria-label={label} className="group/theme relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-walnut-800 text-plaster transition-colors hover:bg-vermilion">
+      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        {isDark ? (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </>
+        ) : (
+          <path d="M20.9 13.1A9 9 0 0 1 10.9 3.1a9 9 0 1 0 10 10Z" />
+        )}
+      </svg>
+      <span aria-hidden="true" className="pointer-events-none absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 rounded-lg bg-walnut-900 px-3 py-2 text-xs whitespace-nowrap text-plaster opacity-0 group-hover/theme:opacity-100 group-focus-visible/theme:opacity-100">{label}</span>
+    </button>
+  );
 }
 
 export default function Home() {
@@ -39,7 +57,6 @@ export default function Home() {
   const [filter, setFilter] = useState("all");
   const [contactStatus, setContactStatus] = useState("");
   const [toast, setToast] = useState("");
-  const [copied, setCopied] = useState(false);
   useScrollReveal();
 
   useEffect(() => {
@@ -77,12 +94,6 @@ export default function Home() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 3000);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
   const toggleLamp = () => {
     const theme = isLampOn ? "daylight" : "evening";
     document.documentElement.dataset.theme = theme;
@@ -94,17 +105,7 @@ export default function Home() {
       setToast("Theme changed, but your browser could not save the preference.");
       return;
     }
-    setToast(isLampOn ? "Switched to Daylight Sunroom Mode." : "Switched to Warm Evening Glow Mode.");
-  };
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(emailAddress);
-      setCopied(true);
-      setToast("Email address copied to clipboard!");
-    } catch {
-      setToast(`Could not copy the address. You can email ${emailAddress} directly.`);
-    }
+    setToast(isLampOn ? "Light mode enabled." : "Dark mode enabled.");
   };
 
   return (
@@ -122,10 +123,9 @@ export default function Home() {
         }} className="pointer-events-auto fixed top-[4.75rem] left-4 m-0 max-h-[calc(100svh-7rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-3xl border border-walnut-800/15 bg-plaster p-4 text-walnut-800 md:hidden dark:border-plaster/15 dark:bg-walnut-900 dark:text-plaster">
           <a href="#intro" className="block rounded-xl px-4 py-3 font-serif font-bold transition-colors hover:bg-walnut-600/10 dark:hover:bg-plaster/10">Teryn Kum</a>
           {sections.map((section) => <a key={section} href={`#${section.toLowerCase()}`} aria-current={activeSection === section.toLowerCase() ? "location" : undefined} onClick={() => setActiveSection(section.toLowerCase())} className="section-nav-link block rounded-xl px-4 py-3 text-sm font-semibold transition-colors hover:bg-walnut-600/10 hover:text-vermilion dark:hover:bg-plaster/10 dark:hover:text-coral">{section}</a>)}
-          <button type="button" onClick={toggleLamp} aria-label="Toggle evening lamp glow" aria-pressed={isLampOn} className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-walnut-800 px-4 py-3 text-sm font-semibold text-plaster transition-colors hover:bg-vermilion">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true" />
-            <span>{isLampOn ? "Evening Glow" : "Sunroom"}</span>
-          </button>
+          <div className="mt-3 flex justify-center pb-10">
+            <ThemeToggle isDark={isLampOn} onToggle={toggleLamp} />
+          </div>
         </nav>
         <nav aria-label="On this page" className="floating-nav pointer-events-auto hidden w-full max-w-2xl items-center justify-between gap-3 rounded-full border border-walnut-800/15 bg-walnut-800/20 px-5 py-2.5 backdrop-blur-md transition-all duration-300 md:flex dark:border-plaster/15 dark:bg-plaster/10">
           <a href="#intro" aria-label="Home" className="group flex shrink-0 items-center gap-2">
@@ -135,10 +135,7 @@ export default function Home() {
           <div className="flex items-center gap-1 text-xs font-semibold sm:gap-4 sm:text-sm">
             {sections.map((section) => <a key={section} href={`#${section.toLowerCase()}`} aria-current={activeSection === section.toLowerCase() ? "location" : undefined} onClick={() => setActiveSection(section.toLowerCase())} className="section-nav-link nav-link rounded-full px-3.5 py-1.5 text-walnut-800 transition hover:bg-walnut-600/10 hover:text-vermilion dark:text-plaster dark:hover:bg-plaster/10 dark:hover:text-coral">{section}</a>)}
           </div>
-          <button type="button" onClick={toggleLamp} aria-label="Toggle evening lamp glow" aria-pressed={isLampOn} title="Toggle evening lamp glow" className="flex shrink-0 items-center gap-2 rounded-full bg-walnut-800 px-3.5 py-1.5 text-xs font-semibold text-plaster shadow-sm transition-colors hover:bg-vermilion">
-            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-amber-400" aria-hidden="true" />
-            <span className="hidden sm:inline">{isLampOn ? "Evening Glow" : "Sunroom"}</span>
-          </button>
+          <ThemeToggle isDark={isLampOn} onToggle={toggleLamp} />
         </nav>
       </header>
 
@@ -165,68 +162,69 @@ export default function Home() {
         </section>
 
         <section id="about" aria-labelledby="about-title" className="mx-auto max-w-7xl px-4 py-24 sm:px-8">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <ReadingNook onNotify={setToast} />
-            <div className="space-y-8 lg:col-span-7">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="space-y-6 lg:col-span-5">
               <div data-scroll-reveal>
                 <p className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion uppercase">The person behind the work</p>
-                <h2 id="about-title" className="font-serif text-3xl leading-tight font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Making things, on screen and off.</h2>
+                <h2 id="about-title" className="font-serif text-3xl leading-tight font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Bringing design intent to life in code.</h2>
               </div>
               <div data-scroll-reveal className="space-y-4 text-base leading-relaxed font-normal text-walnut-800/80 dark:text-plaster/80">
-                <p>Hi, I&apos;m <strong>Teryn Kum</strong>! I&apos;m a UX Engineer at Microsoft and a part of the Fluent Design Language Team. I studied Software Engineering at the University of California, Irvine, graduating in 2024.</p>
-                <p>Away from the keyboard, I make time for crochet, knitting, and origami, or unwind with a book or a favorite show. I draw inspiration from mid-century architecture and product design, and believe digital spaces should feel just as tactile, intuitive, and welcoming.</p>
+                <p>Hi, I&apos;m <strong>Teryn Kum</strong>, a UX Engineer at Microsoft on the Fluent Design Language Team. I work where design systems meet frontend engineering, turning visual ideas into tools and experiences people can use.</p>
+                <p>I bring a design-minded approach to engineering: thinking through how something looks, how it behaves, and how it can be built to work across different contexts.</p>
+                <p className="text-sm">I graduated from the University of California, Irvine in 2024 with a background in Software Engineering.</p>
               </div>
-              <div data-scroll-reveal className="space-y-6 rounded-3xl border-2 border-oak/30 bg-teak/10 p-6 dark:bg-walnut-800/40">
-                <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-walnut-800 dark:text-plaster">
-                  <svg className="h-5 w-5 shrink-0 text-vermilion" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                  What I bring to the work
-                </h3>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {skills.map((skill) => <div key={skill.title} className={`rounded-2xl border-l-8 ${skill.color} bg-plaster p-4 shadow-sm dark:bg-walnut-800`}><h4 className={`mb-1 font-serif text-sm font-bold ${skill.text}`}>{skill.title}</h4><p className="text-xs text-stone-600 dark:text-stone-300">{skill.description}</p></div>)}
-                </div>
+            </div>
+            <div className="space-y-6 lg:col-span-7">
+              <div data-scroll-reveal>
+                <h3 className="font-serif text-2xl font-bold text-walnut-800 sm:text-3xl dark:text-plaster">What I bring to the table</h3>
+                <p className="mt-3 text-sm leading-relaxed text-walnut-700 dark:text-plaster/80">A mix of systems thinking, hands-on building, and care for the details that make an experience feel right.</p>
+              </div>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {skills.map((skill) => (
+                  <div key={skill.title} data-scroll-reveal className={`rounded-2xl border border-oak/30 border-l-4 ${skill.color} bg-plaster-dark/40 p-5 dark:bg-walnut-800/50`}>
+                    <h4 className={`mb-3 font-serif text-xl leading-snug font-bold ${skill.text}`}>{skill.title}</h4>
+                    <p className="text-sm leading-relaxed text-walnut-700 dark:text-plaster/80">{skill.description}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
           <PersonalShelf />
         </section>
 
-        <section id="contact" aria-labelledby="contact-title" className="relative mx-auto max-w-5xl px-4 py-24 sm:px-8">
-          <div className="relative overflow-hidden rounded-[44px] border-4 border-oak/50 bg-linear-to-br from-plaster via-plaster-dark to-stone-200 p-8 sm:p-14 dark:from-walnut-800 dark:via-walnut-800 dark:to-walnut-900">
-            <div className="absolute top-6 right-8 hidden opacity-80 sm:block" aria-hidden="true">
-              <svg className="h-16 w-16 text-walnut-800 dark:text-plaster" viewBox="0 0 100 100" fill="currentColor" focusable="false">
-                <ellipse cx="50" cy="80" rx="40" ry="10" fill="#D9C7B6" /><path d="M25,30 L75,30 L70,75 C70,78 65,80 50,80 C35,80 30,78 30,75 Z" fill="#E8DCCF" /><ellipse cx="50" cy="30" rx="25" ry="6" fill="#2A1A14" /><path d="M72,38 C82,38 82,62 70,62" fill="none" stroke="#E8DCCF" strokeWidth="6" /><path d="M45,18 Q40,10 45,5M55,20 Q60,12 55,6" fill="none" stroke="#E63926" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </div>
+        <section id="contact" aria-labelledby="contact-title" className="relative z-10 mx-auto max-w-5xl px-4 py-24 sm:px-8">
+          <div className="relative overflow-hidden rounded-[44px] border-4 border-oak/50 bg-plaster-dark p-8 sm:p-14 dark:bg-walnut-800">
             <div className="max-w-2xl">
-              <p data-scroll-reveal className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion uppercase">The Dining &amp; Bistro Table Corner</p>
-              <h2 data-scroll-reveal id="contact-title" className="mb-4 font-serif text-3xl font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Pull up a bistro chair &amp; let&apos;s start a conversation.</h2>
-              <p data-scroll-reveal className="mb-8 text-sm text-walnut-700/80 sm:text-base dark:text-plaster/80">Have a design system challenge, a product launch on the horizon, or just want to talk shop about UX Engineering? Drop a line and let&apos;s make it happen.</p>
-              <div data-scroll-reveal className="mb-8 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-oak/30 bg-plaster p-2 shadow-sm dark:bg-walnut-900">
-                <a href={`mailto:${emailAddress}`} className="break-all px-3 font-mono text-xs font-bold text-walnut-900 sm:text-sm dark:text-plaster">{emailAddress}</a>
-                <button type="button" onClick={copyEmail} className="flex items-center gap-1.5 rounded-xl bg-vermilion px-4 py-2 text-xs font-bold text-white shadow transition hover:bg-vermilion-hover">
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                  <span>{copied ? "Copied! \u2615" : "Copy Email"}</span>
-                </button>
-              </div>
+              <p data-scroll-reveal className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion-hover uppercase dark:text-coral-light">Contact</p>
+              <h2 data-scroll-reveal id="contact-title" className="mb-4 font-serif text-3xl font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Let&apos;s start a conversation.</h2>
+              <p data-scroll-reveal className="mb-8 text-sm text-walnut-700 sm:text-base dark:text-plaster/80">Have a project in mind or want to talk design systems and UX engineering? I&apos;d love to hear from you.</p>
               <form data-scroll-reveal className="space-y-4" name="contact" onSubmit={(event) => {
                 event.preventDefault();
-                setContactStatus("This form is not connected to a delivery service yet. Your message has not been sent. Please use the email address above to get in touch.");
+                const formData = new FormData(event.currentTarget);
+                const name = String(formData.get("name") ?? "").trim();
+                const email = String(formData.get("email") ?? "").trim();
+                const message = String(formData.get("message") ?? "").trim();
+                const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+                const body = encodeURIComponent(`Name: ${name}\r\nEmail: ${email}\r\n\r\n${message}`);
+                window.location.href = `mailto:teryn.k.7@gmail.com?subject=${subject}&body=${body}`;
+                setContactStatus("Your email app should open with a draft. Review and send it there to finish. If nothing opens, set up a default email app on your device and try again.");
               }}>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="name" className="mb-1 block font-mono text-xs font-bold text-walnut-800 uppercase dark:text-plaster">Your Name</label>
-                    <input id="name" name="name" type="text" autoComplete="name" required placeholder="e.g. James Holloway" className="w-full rounded-xl border border-oak/40 bg-plaster px-4 py-3 text-sm dark:bg-walnut-900" />
+                    <input id="name" name="name" type="text" autoComplete="name" required placeholder="Your name" className="w-full rounded-xl border border-oak/40 bg-plaster px-4 py-3 text-sm dark:bg-walnut-900" />
                   </div>
                   <div>
                     <label htmlFor="email" className="mb-1 block font-mono text-xs font-bold text-walnut-800 uppercase dark:text-plaster">Email Address</label>
-                    <input id="email" name="email" type="email" autoComplete="email" required placeholder="e.g. james@levelset.io" className="w-full rounded-xl border border-oak/40 bg-plaster px-4 py-3 text-sm dark:bg-walnut-900" />
+                    <input id="email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" className="w-full rounded-xl border border-oak/40 bg-plaster px-4 py-3 text-sm dark:bg-walnut-900" />
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="message" className="mb-1 block font-mono text-xs font-bold text-walnut-800 uppercase dark:text-plaster">Project Details &amp; Vision</label>
-                  <textarea id="message" name="message" rows={4} required placeholder="Tell me about your project, ideas, or timeline..." className="w-full resize-y rounded-xl border border-oak/40 bg-plaster px-4 py-3 text-sm dark:bg-walnut-900" />
+                  <label htmlFor="message" className="mb-1 block font-mono text-xs font-bold text-walnut-800 uppercase dark:text-plaster">Message</label>
+                  <textarea id="message" name="message" rows={4} required placeholder="What would you like to talk about?" className="w-full resize-y rounded-xl border border-oak/40 bg-plaster px-4 py-3 text-sm dark:bg-walnut-900" />
                 </div>
-                <button type="submit" className="w-full rounded-2xl bg-vermilion px-8 py-3.5 font-serif text-sm font-bold text-white shadow-lg transition-all hover:bg-vermilion-hover sm:w-auto">Send Postcard Note <span aria-hidden="true">☕</span></button>
+                <p id="contact-email-hint" className="text-sm text-walnut-700 dark:text-plaster/80">Opens your email app with a draft for you to review and send.</p>
+                <button type="submit" aria-describedby="contact-email-hint" className="w-full rounded-2xl bg-vermilion px-8 py-3.5 font-serif text-sm font-bold text-white transition-colors hover:bg-vermilion-hover sm:w-auto">Open email draft</button>
                 <p role="status" className={contactStatus ? "rounded-2xl border-2 border-vermilion bg-plaster p-4 text-sm dark:bg-walnut-900" : ""}>{contactStatus}</p>
               </form>
             </div>

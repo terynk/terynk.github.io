@@ -33,7 +33,6 @@
   --color-fern: #275441;
   --color-fern-light: #52735a;
   --color-fern-dark: #1e3e32;
-  --shadow-warm-frame: 0 16px 36px -10px rgb(42 26 20 / .22), 0 6px 12px -4px rgb(42 26 20 / .12);
   --shadow-credenza: 0 30px 60px -15px rgb(31 18 13 / .35);
 }
 
@@ -69,8 +68,6 @@ button { cursor: pointer; }
 [data-reveal-pending]:focus-within { opacity: 1; transform: none; transition: none; }
 .ambient-glow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .8s ease; background: radial-gradient(circle at 80% 20%, rgb(242 139 130 / .28) 0%, rgb(230 57 38 / .15) 35%, transparent 75%); }
 [data-theme="evening"] .ambient-glow-layer { opacity: 1; }
-.bg-checker-terracotta { background-color: #f4ece2; background-image: linear-gradient(45deg, #e63926 25%, transparent 25%), linear-gradient(-45deg, #e63926 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e63926 75%), linear-gradient(-45deg, transparent 75%, #e63926 75%); background-size: 28px 28px; background-position: 0 0, 0 14px, 14px -14px, -14px 0; }
-[data-theme="evening"] .bg-checker-terracotta { background-color: #2a1a14; }
 .living-room-hero { --gnrc-color-surface-neutral-nearer: var(--color-plaster); --gnrc-color-surface-neutral-near: var(--color-plaster-dark); --gnrc-color-stroke-neutral-soft: var(--color-oak-soft); --gnrc-color-stroke-neutral-loud: var(--color-walnut-800); --gnrc-color-background-neutral-soft: var(--color-teak); --gnrc-color-background-brand-loud: var(--color-vermilion); --gnrc-color-background-brand-subtle: var(--color-coral); --gnrc-color-foreground-success-primary: var(--color-fern); --gnrc-color-background-success-subtle: var(--color-fern-light); --gnrc-color-background-success-loud: var(--color-fern-dark); position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-height: max(52rem, 100svh); padding: 10rem 1.5rem 8rem; }
 .living-room-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.75rem; width: min(100%, 52rem); margin: auto; text-align: center; }
 .living-room-hero { --hero-title-duration: 2.1s; --hero-scene-delay: calc(var(--hero-title-duration) / 2); }
@@ -144,8 +141,6 @@ button { cursor: pointer; }
 [data-theme="evening"] .living-room-hero { --gnrc-color-surface-neutral-nearer: var(--color-walnut-800); --gnrc-color-surface-neutral-near: var(--color-oak-soft); --gnrc-color-stroke-neutral-loud: var(--color-teak-dark); --gnrc-color-foreground-success-primary: var(--color-fern-light); --gnrc-color-background-success-subtle: var(--color-fern); }
 [data-theme="evening"] .room-window { --gnrc-color-background-brand-subtle: var(--color-warmblue-dark); opacity: .3; }
 @keyframes spin-record { to { transform: rotate(360deg); } }
-.spinning { animation: spin-record 3.5s linear infinite; }
-.record-paused { animation-play-state: paused; }
 .track-presentation { --track-accent: var(--color-vermilion); --record-arrival: 1.35s; --tonearm-duration: .65s; }
 .track-presentation[data-track-accent="pink"] { --track-accent: var(--color-coral); }
 .track-presentation[data-track-accent="teak"] { --track-accent: var(--color-warmblue); }
@@ -203,7 +198,6 @@ button { cursor: pointer; }
   .ambient-glow-layer, .living-room-scene { display: none; }
   button, .sleeve-frame, .floating-nav { border: 1px solid ButtonText; }
   .track-player-art, .track-notes, .track-motion-toggle { display: none; }
-  .bg-checker-terracotta { background-image: none; }
   .hero-wave-word { text-decoration: underline wavy; text-underline-offset: .1em; }
   .hero-wave-word::after { display: none; }
 }
