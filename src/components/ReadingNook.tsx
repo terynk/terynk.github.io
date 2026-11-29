@@ -42,7 +42,7 @@ export default function ReadingNook({ onNotify }: { onNotify: (message: string) 
 
   return (
     <div className="space-y-6 lg:col-span-5">
-      <div className="relative overflow-hidden rounded-3xl border-4 border-teak bg-walnut-900 p-6 text-plaster shadow-2xl">
+      <div data-scroll-reveal className="relative overflow-hidden rounded-3xl border-4 border-teak bg-walnut-900 p-6 text-plaster shadow-2xl">
         <div className="mb-4 flex items-center justify-between gap-2 border-b border-walnut-700 pb-3">
           <div className="flex items-center gap-2"><span className="h-3 w-3 animate-pulse rounded-full bg-vermilion" aria-hidden="true" /><h3 className="font-mono text-xs font-bold text-coral-light uppercase">HI-FI TURNTABLE</h3></div>
           <span className="font-mono text-[10px] text-amber-200">ON THE PLATTER</span>
@@ -65,7 +65,7 @@ export default function ReadingNook({ onNotify }: { onNotify: (message: string) 
           </div>
         </div>
       </div>
-      <div className="bg-checker-terracotta relative flex min-h-60 flex-col justify-between overflow-hidden rounded-3xl border-4 border-walnut-800 p-6 shadow-warm-frame">
+      <div data-scroll-reveal className="bg-checker-terracotta relative flex min-h-60 flex-col justify-between overflow-hidden rounded-3xl border-4 border-walnut-800 p-6 shadow-warm-frame">
         <blockquote className="relative z-10 rounded-2xl border border-white/10 bg-walnut-900/90 p-5 text-plaster backdrop-blur">
           <p className="font-serif text-sm leading-relaxed font-medium italic">&ldquo;I believe digital space, much like architecture, should be tactile, intuitive, and welcoming.&rdquo;</p>
         </blockquote>

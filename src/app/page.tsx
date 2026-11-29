@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import InteractiveHero from "@/components/InteractiveHero";
 import CaseStudy from "@/components/CaseStudy";
 import ReadingNook from "@/components/ReadingNook";
 import WorkCarousel from "@/components/WorkCarousel";
+import useScrollReveal from "@/hooks/useScrollReveal";
 
 const caseStudies = [
   {
@@ -117,16 +118,52 @@ const skills = [
 ];
 const emailAddress = "teryn@kum.design";
 
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("portfolio-theme-change", onChange);
+  return () => window.removeEventListener("portfolio-theme-change", onChange);
+}
+
 export default function Home() {
-  const [isLampOn, setIsLampOn] = useState(false);
+  const isLampOn = useSyncExternalStore(
+    subscribeToTheme,
+    () => document.documentElement.dataset.theme === "evening",
+    () => false,
+  );
+  const [activeSection, setActiveSection] = useState("");
   const [filter, setFilter] = useState("all");
   const [contactStatus, setContactStatus] = useState("");
   const [toast, setToast] = useState("");
   const [copied, setCopied] = useState(false);
+  useScrollReveal();
 
   useEffect(() => {
-    document.documentElement.dataset.theme = isLampOn ? "evening" : "daylight";
-  }, [isLampOn]);
+    let frame: number | null = null;
+    const updateActiveSection = () => {
+      frame = null;
+      const marker = Math.min(160, window.innerHeight / 4);
+      let current = "";
+      for (const section of sections) {
+        const id = section.toLowerCase();
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= marker) current = id;
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = "contact";
+      }
+      setActiveSection(current);
+    };
+    const scheduleUpdate = () => {
+      if (frame === null) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -141,7 +178,16 @@ export default function Home() {
   }, [copied]);
 
   const toggleLamp = () => {
-    setIsLampOn((previous) => !previous);
+    const theme = isLampOn ? "daylight" : "evening";
+    document.documentElement.dataset.theme = theme;
+    window.dispatchEvent(new Event("portfolio-theme-change"));
+    try {
+      window.localStorage.setItem("portfolio-theme", theme);
+    } catch (error) {
+      console.error("Could not save the selected theme.", error);
+      setToast("Theme changed, but your browser could not save the preference.");
+      return;
+    }
     setToast(isLampOn ? "Switched to Daylight Sunroom Mode." : "Switched to Warm Evening Glow Mode.");
   };
 
@@ -156,17 +202,32 @@ export default function Home() {
   };
 
   return (
-    <div className="portfolio relative" data-theme={isLampOn ? "evening" : "daylight"}>
+    <div className="portfolio relative">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="ambient-glow-layer" aria-hidden="true" />
-      <header className="fixed top-5 right-0 left-0 z-50 flex justify-center px-4">
-        <nav aria-label="On this page" className="floating-nav flex w-full max-w-2xl items-center justify-between gap-3 rounded-full border border-walnut-800/15 bg-walnut-800/20 px-5 py-2.5 shadow-lg backdrop-blur-md transition-all duration-300 dark:border-plaster/15 dark:bg-plaster/10">
+      <header className="pointer-events-none fixed top-5 right-0 left-0 z-50 flex justify-start px-4 md:justify-center">
+        <button type="button" popoverTarget="mobile-navigation" aria-controls="mobile-navigation" aria-label="Toggle navigation" title="Toggle navigation" className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-walnut-800/15 bg-walnut-800/20 text-walnut-800 backdrop-blur-md md:hidden dark:border-plaster/15 dark:bg-plaster/10 dark:text-plaster">
+          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path strokeLinecap="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <nav id="mobile-navigation" popover="auto" aria-label="Mobile navigation" onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a")) event.currentTarget.hidePopover();
+        }} className="pointer-events-auto fixed top-[4.75rem] left-4 m-0 max-h-[calc(100svh-7rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-3xl border border-walnut-800/15 bg-plaster p-4 text-walnut-800 md:hidden dark:border-plaster/15 dark:bg-walnut-900 dark:text-plaster">
+          <a href="#intro" className="block rounded-xl px-4 py-3 font-serif font-bold transition-colors hover:bg-walnut-600/10 dark:hover:bg-plaster/10">Teryn Kum</a>
+          {sections.map((section) => <a key={section} href={`#${section.toLowerCase()}`} aria-current={activeSection === section.toLowerCase() ? "location" : undefined} onClick={() => setActiveSection(section.toLowerCase())} className="section-nav-link block rounded-xl px-4 py-3 text-sm font-semibold transition-colors hover:bg-walnut-600/10 hover:text-vermilion dark:hover:bg-plaster/10 dark:hover:text-coral">{section}</a>)}
+          <button type="button" onClick={toggleLamp} aria-label="Toggle evening lamp glow" aria-pressed={isLampOn} className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-walnut-800 px-4 py-3 text-sm font-semibold text-plaster transition-colors hover:bg-vermilion">
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true" />
+            <span>{isLampOn ? "Evening Glow" : "Sunroom"}</span>
+          </button>
+        </nav>
+        <nav aria-label="On this page" className="floating-nav pointer-events-auto hidden w-full max-w-2xl items-center justify-between gap-3 rounded-full border border-walnut-800/15 bg-walnut-800/20 px-5 py-2.5 backdrop-blur-md transition-all duration-300 md:flex dark:border-plaster/15 dark:bg-plaster/10">
           <a href="#intro" aria-label="Teryn Kum, home" className="group flex shrink-0 items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-vermilion font-serif text-sm font-bold text-white shadow-md transition-transform group-hover:scale-105">TK</span>
             <span className="hidden font-serif text-sm font-bold tracking-tight text-walnut-800 sm:inline-block dark:text-plaster">Teryn Kum</span>
           </a>
           <div className="flex items-center gap-1 text-xs font-semibold sm:gap-4 sm:text-sm">
-            {sections.map((section) => <a key={section} href={`#${section.toLowerCase()}`} className="nav-link rounded-full px-3.5 py-1.5 text-walnut-800 transition hover:bg-walnut-600/10 hover:text-vermilion dark:text-plaster dark:hover:bg-plaster/10 dark:hover:text-coral">{section}</a>)}
+            {sections.map((section) => <a key={section} href={`#${section.toLowerCase()}`} aria-current={activeSection === section.toLowerCase() ? "location" : undefined} onClick={() => setActiveSection(section.toLowerCase())} className="section-nav-link nav-link rounded-full px-3.5 py-1.5 text-walnut-800 transition hover:bg-walnut-600/10 hover:text-vermilion dark:text-plaster dark:hover:bg-plaster/10 dark:hover:text-coral">{section}</a>)}
           </div>
           <button type="button" onClick={toggleLamp} aria-label="Toggle evening lamp glow" aria-pressed={isLampOn} title="Toggle evening lamp glow" className="flex shrink-0 items-center gap-2 rounded-full bg-walnut-800 px-3.5 py-1.5 text-xs font-semibold text-plaster shadow-sm transition-colors hover:bg-vermilion">
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-amber-400" aria-hidden="true" />
@@ -178,7 +239,7 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
         <InteractiveHero />
         <section id="work" aria-labelledby="work-title" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-8">
-          <div className="mb-12 flex flex-col justify-between border-b-2 border-oak/30 pb-6 md:flex-row md:items-end">
+          <div data-scroll-reveal className="mb-12 flex flex-col justify-between border-b-2 border-oak/30 pb-6 md:flex-row md:items-end">
             <div>
               <p className="mb-2 flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-vermilion uppercase">
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12 0c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
@@ -188,32 +249,28 @@ export default function Home() {
             </div>
             <p className="mt-4 max-w-md text-sm text-walnut-700/80 md:mt-0 dark:text-plaster/80">Bridging the gap between design systems and production code. Explore the case studies below to see how these interactive experiences were built.</p>
           </div>
-          <div className="mb-10 flex flex-wrap gap-2.5" role="group" aria-label="Filter case studies">
+          <div data-scroll-reveal className="mb-10 flex flex-wrap gap-2.5" role="group" aria-label="Filter case studies">
             {filters.map((item) => <button key={item.value} type="button" aria-pressed={filter === item.value} onClick={() => setFilter(item.value)} className={`rounded-xl px-4.5 py-2 text-xs font-bold transition ${filter === item.value ? "bg-vermilion text-white shadow" : "bg-plaster-dark text-walnut-800 hover:bg-vermilion hover:text-white dark:bg-walnut-700 dark:text-plaster"}`}>{item.label}</button>)}
           </div>
           <WorkCarousel key={filter}>
             {caseStudies.filter((study) => filter === "all" || study.category === filter).map((study) => <CaseStudy key={study.title} volume={caseStudies.indexOf(study) + 1} {...study} />)}
           </WorkCarousel>
           <p role="status" className="sr-only">{caseStudies.filter((study) => filter === "all" || study.category === filter).length} case studies shown.</p>
-          <div className="mt-10 flex justify-between px-16" aria-hidden="true">
-            <div className="h-16 w-5 -rotate-12 rounded-b border-b-4 border-amber-400 bg-walnut-900" />
-            <div className="h-16 w-5 rotate-12 rounded-b border-b-4 border-amber-400 bg-walnut-900" />
-          </div>
         </section>
 
         <section id="about" aria-labelledby="about-title" className="mx-auto max-w-7xl px-4 py-24 sm:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <ReadingNook onNotify={setToast} />
             <div className="space-y-8 lg:col-span-7">
-              <div>
+              <div data-scroll-reveal>
                 <p className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion uppercase">The Reading Nook &amp; Teak Bookshelf</p>
                 <h2 id="about-title" className="font-serif text-3xl leading-tight font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Blending tactile craftsmanship with scalable software design systems.</h2>
               </div>
-              <div className="space-y-4 text-base leading-relaxed font-normal text-walnut-800/80 dark:text-plaster/80">
+              <div data-scroll-reveal className="space-y-4 text-base leading-relaxed font-normal text-walnut-800/80 dark:text-plaster/80">
                 <p>Hi, I&apos;m <strong>Teryn Kum</strong>! I&apos;m a UX Engineer at Microsoft and a part of the Fluent Design Language Team. I studied Software Engineering at the University of California, Irvine, graduating in 2024.</p>
                 <p>Outside of engineering and building accessible design tools, I draw immense inspiration from mid-century modern architecture and product designs. I believe digital space, much like architecture, should be tactile, intuitive, and welcoming.</p>
               </div>
-              <div className="space-y-6 rounded-3xl border-2 border-oak/30 bg-teak/10 p-6 dark:bg-walnut-800/40">
+              <div data-scroll-reveal className="space-y-6 rounded-3xl border-2 border-oak/30 bg-teak/10 p-6 dark:bg-walnut-800/40">
                 <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-walnut-800 dark:text-plaster">
                   <svg className="h-5 w-5 shrink-0 text-vermilion" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
                   Bookshelf of Skills &amp; Ceramic Coasters
@@ -234,17 +291,17 @@ export default function Home() {
               </svg>
             </div>
             <div className="max-w-2xl">
-              <p className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion uppercase">The Dining &amp; Bistro Table Corner</p>
-              <h2 id="contact-title" className="mb-4 font-serif text-3xl font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Pull up a bistro chair &amp; let&apos;s start a conversation.</h2>
-              <p className="mb-8 text-sm text-walnut-700/80 sm:text-base dark:text-plaster/80">Have a design system challenge, a product launch on the horizon, or just want to talk shop about UX Engineering? Drop a line and let&apos;s make it happen.</p>
-              <div className="mb-8 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-oak/30 bg-plaster p-2 shadow-sm dark:bg-walnut-900">
+              <p data-scroll-reveal className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion uppercase">The Dining &amp; Bistro Table Corner</p>
+              <h2 data-scroll-reveal id="contact-title" className="mb-4 font-serif text-3xl font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Pull up a bistro chair &amp; let&apos;s start a conversation.</h2>
+              <p data-scroll-reveal className="mb-8 text-sm text-walnut-700/80 sm:text-base dark:text-plaster/80">Have a design system challenge, a product launch on the horizon, or just want to talk shop about UX Engineering? Drop a line and let&apos;s make it happen.</p>
+              <div data-scroll-reveal className="mb-8 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-oak/30 bg-plaster p-2 shadow-sm dark:bg-walnut-900">
                 <a href={`mailto:${emailAddress}`} className="break-all px-3 font-mono text-xs font-bold text-walnut-900 sm:text-sm dark:text-plaster">{emailAddress}</a>
                 <button type="button" onClick={copyEmail} className="flex items-center gap-1.5 rounded-xl bg-vermilion px-4 py-2 text-xs font-bold text-white shadow transition hover:bg-vermilion-hover">
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
                   <span>{copied ? "Copied! \u2615" : "Copy Email"}</span>
                 </button>
               </div>
-              <form className="space-y-4" name="contact" onSubmit={(event) => {
+              <form data-scroll-reveal className="space-y-4" name="contact" onSubmit={(event) => {
                 event.preventDefault();
                 setContactStatus("This form is not connected to a delivery service yet. Your message has not been sent. Please use the email address above to get in touch.");
               }}>
@@ -267,8 +324,8 @@ export default function Home() {
               </form>
             </div>
           </div>
-          <div className="mx-auto mt-6 flex max-w-lg justify-around px-8" aria-hidden="true"><div className="h-16 w-10 rounded-b-xl border-t-4 border-warmblue-dark bg-warmblue shadow-xl" /><div className="h-16 w-10 rounded-b-xl border-t-4 border-warmblue-dark bg-warmblue shadow-xl" /></div>
-          <footer className="mt-16 space-y-4 text-center">
+          <div data-scroll-reveal className="mx-auto mt-6 flex max-w-lg justify-around px-8" aria-hidden="true"><div className="h-16 w-10 rounded-b-xl border-t-4 border-warmblue-dark bg-warmblue shadow-xl" /><div className="h-16 w-10 rounded-b-xl border-t-4 border-warmblue-dark bg-warmblue shadow-xl" /></div>
+          <footer data-scroll-reveal className="mt-16 space-y-4 text-center">
             <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-xs">
               {[
                 { label: "GITHUB", href: "https://github.com/terynk" },

@@ -43,7 +43,7 @@ export default function CaseStudy({ volume, ...study }: CaseStudyProps) {
   }, [isOpen]);
 
   return (
-    <article className="project-card min-w-0">
+    <article data-scroll-reveal className="project-card min-w-0">
       <button type="button" className="group block w-full text-left" onClick={() => setIsOpen(true)} aria-label={`Inspect ${study.title}`} aria-haspopup="dialog">
         <span className="sleeve-frame relative block rounded-2xl border border-oak/40 bg-teak p-3.5 transition-all duration-300 group-hover:-translate-y-2">
           <span className="vinyl-disc absolute top-2 right-2 z-0 flex h-[95%] w-full items-center justify-center rounded-full border-4 border-stone-800 bg-walnut-900 transition-all duration-500 group-hover:translate-x-9" aria-hidden="true">

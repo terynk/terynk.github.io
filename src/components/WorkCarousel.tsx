@@ -28,7 +28,7 @@ export default function WorkCarousel({ children }: { children: ReactNode }) {
 
   return (
     <div role="region" aria-label="Case study collection" aria-roledescription="carousel">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div data-scroll-reveal className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <p role="status" aria-atomic="true" className="font-mono text-xs text-walnut-700/80 dark:text-plaster/80">
           Case studies {activePage * 3 + 1}–{Math.min((activePage + 1) * 3, items.length)} of {items.length}
         </p>
