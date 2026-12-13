@@ -11,6 +11,7 @@ import { caseStudies } from "@/data/caseStudies";
 const sections = ["Work", "About", "Contact"];
 const filters = [
   { value: "all", label: "All Sleeves" },
+  { value: "Product Redesign", label: "Product" },
   { value: "Figma Plugin", label: "Design Systems" },
   { value: "Sandbox Prototype", label: "Prototypes" },
   { value: "Website", label: "Websites" },

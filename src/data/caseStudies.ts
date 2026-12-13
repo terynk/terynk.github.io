@@ -1,4 +1,4 @@
-export type StoryImage = { src: string; alt: string; width: number; height: number; displayWidth?: number };
+export type StoryImage = { src: string; alt: string; width: number; height: number; displayWidth?: number; label?: string };
 
 export type StoryFigure = { images: StoryImage[]; caption?: string };
 
@@ -10,8 +10,8 @@ export type CaseStudyRecord = {
   masthead?: string;
   category: string;
   date?: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   summary: string;
   highlights: string[];
   subtitle: string;
@@ -27,6 +27,152 @@ export type CaseStudyRecord = {
 };
 
 export const caseStudies: CaseStudyRecord[] = [
+  {
+    slug: "microsoft-365-copilot-redesign",
+    title: "Microsoft 365 Copilot Redesign",
+    masthead: "M365 COPILOT",
+    category: "Product Redesign",
+    date: "May – June 2026",
+    image: "/Images/Case Studies/Copilot Redesign/copilot-magazine-cover.svg",
+    imageAlt: "Microsoft 365 Copilot Redesign magazine cover.",
+    summary: "UX craft, motion, and accessibility for the redesigned Microsoft 365 Copilot, including the navigation bar's move to a new design system.",
+    highlights: [
+      "UX Craft",
+      "Motion Design",
+      "Accessibility",
+      "Responsive Layout",
+      "Component Architecture",
+      "Design Systems",
+      "Cross-Team Collaboration",
+    ],
+    subtitle: "Process: polishing a product redesign at scale",
+    body: "Microsoft redesigned Copilot to be simpler, faster, and more intuitive. Getting there meant moving the product onto a new design system, but many components still carried UX craft issues: missing motion, inconsistent styles, and layouts that broke down on smaller screens. The navigation bar, one of the most-used parts of the product, needed to be rebuilt to the new standards without losing accessibility or responsiveness.",
+    details: [
+      "Fixed UX craft issues across components with new styling, motion, and accessible behavior.",
+      "Partnered with the IA Hub team to add motion and refine styling in the navigation bar.",
+      "Helped restructure the navigation bar's component architecture and supported Skinny Nav.",
+      "Contributed to the team's 377 closed bugs ahead of launch.",
+    ],
+    role: {
+      title: "UX Engineer",
+      summary: "I fixed UX craft issues across Copilot components and partnered with the IA Hub team to bring the navigation bar onto the new design system, from motion and styling to its component architecture.",
+    },
+    story: [
+      {
+        heading: "Raising the bar on UX craft",
+        paragraphs: [
+          "The redesign set a high bar for visual precision, so I worked through UX craft issues across many components. While implementing the new styling, I added motion, refactored styles, and refined layouts, making sure every change kept accessible behavior intact.",
+          "Beyond the immediate polish, this work cleaned up the codebase so the product could make a smooth, scalable transition to the core design system and stay aligned across experiences.",
+        ],
+        figures: [{
+          images: [
+            {
+              label: "Before",
+              src: "/Images/Case Studies/Copilot Redesign/Old Design Expanded.svg",
+              alt: "The previous Microsoft 365 Copilot design in a browser. A gray left navigation lists Home, Search, and Chat with nested Sales, Agents, Chats, and Pages sections, followed by Notebooks, Create, Actions, and Apps. The main area says Hi, how can I help? above a message box and three suggestion cards.",
+              width: 1920,
+              height: 1080,
+            },
+            {
+              label: "After",
+              src: "/Images/Case Studies/Copilot Redesign/New Design Expanded.svg",
+              alt: "The redesigned Microsoft 365 Copilot. A white left navigation has Chat and Cowork tabs, then New chat, Search, Library, Agents, Notebooks, Tasks, and More, followed by Pinned items and a list of recent chats. The main area says Hi, how can I help? above an Ask Copilot box with suggestion chips.",
+              width: 1440,
+              height: 900,
+            },
+          ],
+          caption: "The previous Copilot layout and the redesign, with a cleaner, lighter navigation.",
+        }],
+      },
+      {
+        heading: "Bringing motion to the navigation",
+        paragraphs: [
+          "Navigation is something people touch constantly, so small details matter. I partnered with the IA Hub team to add motion to the navigation bar: expanding and collapsing, footer motion, and icon hover states.",
+          "The goal was motion that makes the navigation feel responsive and easy to follow, without getting in the way of the work people came to do.",
+        ],
+      },
+      {
+        heading: "Making it work at every screen size",
+        paragraphs: [
+          "A navigation bar that looks right on a large monitor can fall apart on a laptop or a narrow window. I refined its responsiveness and padding, and tracked down and resolved UX craft bugs across different screen sizes.",
+          "The biggest improvement was on smaller screens, where the navigation now feels as polished as it does on large ones.",
+        ],
+      },
+      {
+        heading: "Restructuring the navigation architecture",
+        paragraphs: [
+          "Polish only lasts if the structure underneath supports it. I contributed to restructuring the navigation bar's component architecture to better align with the new design system's standards.",
+          "I also supported the Skinny Nav implementation by reorganizing its layout and motion behavior. This work influenced architectural decisions that made the migration smoother and kept the navigation maintainable and consistent across surfaces.",
+        ],
+        figures: [
+          {
+            images: [
+              {
+                label: "Before",
+                src: "/Images/Case Studies/Copilot Redesign/Old Nav.svg",
+                alt: "Close-up of the previous navigation: M365 Copilot at the top, then Home, Search, and Chat, with Sales, Agents, Chats, and Pages nested under Chat, followed by Notebooks, Create, Actions, and Apps, and the user's profile at the bottom.",
+                width: 284,
+                height: 996,
+                displayWidth: 260,
+              },
+              {
+                label: "After",
+                src: "/Images/Case Studies/Copilot Redesign/New Nav.svg",
+                alt: "Close-up of the redesigned navigation: Chat and Cowork tabs, then New chat, Search, Library, Agents, Notebooks, Tasks, and More, a Pinned section with Researcher and two pinned items, a Chats section listing recent conversations, and the user's profile at the bottom.",
+                width: 256,
+                height: 900,
+                displayWidth: 260,
+              },
+            ],
+            caption: "The navigation moved from nested sections to a flatter structure, with Chat and Cowork tabs, pinned items, and recent chats.",
+          },
+          {
+            images: [
+              {
+                label: "Before",
+                src: "/Images/Case Studies/Copilot Redesign/Old Nav Collapsed.svg",
+                alt: "The previous Copilot design with the navigation collapsed. The navigation disappears completely, leaving only a small toggle and the word Chat in the top corner.",
+                width: 1920,
+                height: 1080,
+              },
+              {
+                label: "After",
+                src: "/Images/Case Studies/Copilot Redesign/New Design Collapsed.svg",
+                alt: "The redesigned Copilot with the navigation collapsed into Skinny Nav: a slim rail of icons for new chat, search, agents, and pinned items, with the user's profile picture at the bottom.",
+                width: 1440,
+                height: 900,
+              },
+            ],
+            caption: "Collapsed, the old navigation disappeared entirely. Skinny Nav keeps key actions one click away in a slim icon rail.",
+          },
+        ],
+      },
+      {
+        heading: "Shipping the redesign",
+        paragraphs: [
+          "Together, our team closed 377 bugs, raising overall product quality, accessibility, and responsiveness. The redesigned Copilot launched and was announced by Microsoft CEO Satya Nadella as simpler, faster, and more intuitive, built to help people stay in the flow of their work.",
+          "For me, it showed how system-level work connects directly to a product experience used by many customers, and why that work has to be both scalable and high quality.",
+        ],
+      },
+    ],
+    impact: {
+      stats: [
+        { value: "377", label: "bugs closed together as a team" },
+        { value: "Launched", label: "and announced by Microsoft CEO Satya Nadella" },
+      ],
+      points: [
+        "Elevated overall product quality and improved accessibility and responsiveness across Copilot components.",
+        "Improved visual polish across navigation experiences, especially on smaller screens.",
+        "Influenced navigation architecture decisions, enabling a smoother migration and long-term maintainability across surfaces.",
+      ],
+    },
+    link: {
+      href: "https://www.linkedin.com/posts/satyanadella_weve-redesigned-copilot-to-be-simpler-faster-activity-7465812017749204992-zLTF",
+      label: "Read Satya Nadella's announcement on LinkedIn",
+    },
+    barcode: "978-0-365-01",
+    accent: "teak",
+  },
   {
     slug: "fluent-theme-designer",
     title: "Fluent Theme Designer",

@@ -97,7 +97,10 @@ export default async function TrackPage({ params }: TrackPageProps) {
                       <figure key={figure.images[0].src} className={figure.images.length > 1 ? "mt-6 lg:-mx-24" : "mt-6"}>
                         <div className={figure.images.length > 1 ? "grid gap-4 sm:grid-cols-2" : undefined}>
                           {figure.images.map((image) => (
-                            <Image key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized={image.src.endsWith(".gif")} sizes={figure.images.length > 1 ? "(max-width: 640px) 90vw, 480px" : "(max-width: 768px) 90vw, 768px"} style={image.displayWidth ? { maxWidth: image.displayWidth } : undefined} className="mx-auto block h-auto w-full rounded-2xl shadow-[0_2px_8px_rgb(0_0_0/0.15)]" />
+                            <div key={image.src}>
+                              {image.label && <p className="mb-2 text-center font-mono text-xs font-bold tracking-widest text-walnut-700 uppercase dark:text-plaster/70">{image.label}</p>}
+                              <Image src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized={/\.(gif|svg)$/.test(image.src)} sizes={figure.images.length > 1 ? "(max-width: 640px) 90vw, 480px" : "(max-width: 768px) 90vw, 768px"} style={image.displayWidth ? { maxWidth: image.displayWidth } : undefined} className="mx-auto block h-auto w-full rounded-2xl shadow-[0_2px_8px_rgb(0_0_0/0.15)]" />
+                            </div>
                           ))}
                         </div>
                         {figure.caption && <figcaption className="mt-3 text-center font-mono text-xs leading-relaxed text-walnut-700 dark:text-plaster/70">{figure.caption}</figcaption>}

@@ -19,7 +19,7 @@ export default function CaseStudy({ volume, ...study }: CaseStudyProps) {
             <span className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-walnut-900 bg-vermilion font-mono text-[7px] font-bold text-white">33 RPM</span>
           </span>
           <span className={`relative z-10 flex aspect-square flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-linear-to-br ${sleeveStyles[study.accent]} p-5 text-white`}>
-            <Image src={study.image} alt="" fill unoptimized sizes="(max-width: 768px) 90vw, 360px" className="object-cover" />
+            {study.image && <Image src={study.image} alt="" fill unoptimized sizes="(max-width: 768px) 90vw, 360px" className="object-cover" />}
             <span className="absolute inset-0 bg-linear-to-t from-walnut-900/90 via-walnut-900/20 to-transparent" aria-hidden="true" />
             <span className="relative flex items-start justify-between gap-2">
               <span className="rounded bg-black/40 px-2 py-0.5 font-mono text-[9px] backdrop-blur">LP VOL. {String(volume).padStart(2, "0")}</span>
