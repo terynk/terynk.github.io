@@ -1,6 +1,8 @@
-export type StoryImage = { src: string; alt: string; width: number; height: number; caption?: string };
+export type StoryImage = { src: string; alt: string; width: number; height: number; displayWidth?: number };
 
-export type StoryChapter = { heading: string; paragraphs: string[]; image?: StoryImage };
+export type StoryFigure = { images: StoryImage[]; caption?: string };
+
+export type StoryChapter = { heading: string; paragraphs: string[]; figures?: StoryFigure[] };
 
 export type CaseStudyRecord = {
   slug: string;
@@ -69,13 +71,16 @@ export const caseStudies: CaseStudyRecord[] = [
           "I built a Figma plugin in TypeScript with the Figma Plugin API and integrated fluent-theme-tools directly into it. I kept the experience small: a designer enters one brand seed color and one neutral seed color, and the plugin generates complete brand and neutral ramps from them.",
           "Because every ramp comes from the same engine, the results are consistent and predictable. The same seed color always produces the same ramp, and the ramps are built with accessible contrast in mind, so no one has to hand-pick shades or check each step on their own.",
         ],
-        image: {
-          src: "/Images/Case Studies/Fluent Theme Designer/Fluent Designer.gif",
-          alt: "Animated walkthrough of the Fluent Theme Designer plugin. It opens on a welcome screen with three steps: open the Fluent 2 web UI kit, customize brand and neutral colors, and apply your theme. The designer then uses a color picker to change the brand seed color from Fluent blue, #0f6cbd, to pink, #bd0f6c, and the brand ramp regenerates. Next, the neutral seed color changes from #737782 to #89a3ec and the neutral ramp updates, ready for Apply Theme.",
-          width: 320,
-          height: 500,
+        figures: [{
+          images: [{
+            src: "/Images/Case Studies/Fluent Theme Designer/Fluent Designer.gif",
+            alt: "Animated walkthrough of the Fluent Theme Designer plugin. It opens on a welcome screen with three steps: open the Fluent 2 web UI kit, customize brand and neutral colors, and apply your theme. The designer then uses a color picker to change the brand seed color from Fluent blue, #0f6cbd, to pink, #bd0f6c, and the brand ramp regenerates. Next, the neutral seed color changes from #737782 to #89a3ec and the neutral ramp updates, ready for Apply Theme.",
+            width: 832,
+            height: 1304,
+            displayWidth: 360,
+          }],
           caption: "Picking a new brand seed color regenerates the full brand ramp, and the neutral ramp updates the same way.",
-        },
+        }],
       },
       {
         heading: "Applying brand colors to components",
@@ -83,13 +88,15 @@ export const caseStudies: CaseStudyRecord[] = [
           "Generating a ramp is only half the job. Designers need to see their brand on real components. Selecting Apply Theme maps the generated ramps onto the Fluent 2 web UI kit, so components like Button pick up the brand color across every style, size, and state at once while keeping accessible contrast.",
           "If a designer wants to start over, Restore default returns the kit to the standard Fluent theme.",
         ],
-        image: {
-          src: "/Images/Case Studies/Fluent Theme Designer/Theme Designer application.png",
-          alt: "The Fluent Theme Designer plugin panel beside the Fluent 2 Button component set. The panel shows a brand color ramp generated from seed color #3318b9 and a neutral ramp generated from #737782, with Restore default and Apply Theme buttons. Every Button variant, size, and state on the canvas is themed in the generated purple brand color.",
-          width: 2230,
-          height: 1352,
+        figures: [{
+          images: [{
+            src: "/Images/Case Studies/Fluent Theme Designer/Theme Designer application.png",
+            alt: "The Fluent Theme Designer plugin panel beside the Fluent 2 Button component set. The panel shows a brand color ramp generated from seed color #3318b9 and a neutral ramp generated from #737782, with Restore default and Apply Theme buttons. Every Button variant, size, and state on the canvas is themed in the generated purple brand color.",
+            width: 2230,
+            height: 1352,
+          }],
           caption: "A brand seed color of #3318b9 applied to every Button style, size, and state in the Fluent 2 web UI kit.",
-        },
+        }],
       },
       {
         heading: "Aligning with the Fluent Web UI kit",
@@ -146,17 +153,134 @@ export const caseStudies: CaseStudyRecord[] = [
     title: "Fluent Emoji Website",
     masthead: "FLUENT EMOJI",
     category: "Website",
-    image: "/Images/Case Studies/fluent-emoji-magazine-cover2.svg",
+    date: "June – September 2023",
+    image: "/Images/Case Studies/Fluent Emoji Website/fluent-emoji-magazine-cover2.svg",
     imageAlt: "Fluent Emoji Website magazine cover.",
-    summary: "Interactive platform showcasing Microsoft 3D emoji assets with instant search & export.",
-    highlights: ["High-Performance 3D Vector Catalog", "Global Millions Viewport Optimization"],
-    subtitle: "A high-performance interactive catalog for over 1,500 Microsoft 3D emoji assets",
-    body: "An open showcase platform giving creators, developers, and designers instantaneous access to thousands of high-definition 3D Fluent emoji assets in SVG, PNG, and GLTF formats.",
-    details: [
-      "Optimized a virtualized rendering grid capable of rendering 1,500+ animated items at 60 FPS.",
-      "Implemented instant category filtering and vector format export pipelines.",
-      "Reached over 2 million global impressions upon launch.",
+    summary: "An MVP landing page, built during my internship, that makes Microsoft's Fluent Emoji easy to search, filter, and preview as part of the Fluent 2 ecosystem.",
+    highlights: [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "CSS",
+      "APIs",
+      "Azure Static Hosting",
+      "GitHub Pages",
+      "Application Insights",
+      "Design Iteration",
+      "GitHub Collaboration",
     ],
+    subtitle: "Process: from internship goal to a shippable MVP",
+    body: "Fluent Emoji is a large set of emoji from Microsoft, but there was no dedicated place to explore it. People had to navigate documentation to find the emoji they wanted, with no easy way to search by keyword, narrow the set by category, or see how an emoji looks on light and dark backgrounds. The Fluent 2 ecosystem needed a landing page that made the collection easy to browse, and one the team could keep shipping after my internship ended.",
+    details: [
+      "Mapped the critical elements of the site and designed an architecture to support them.",
+      "Built search, category filtering, and night mode so people can find and preview emoji.",
+      "Hosted the site statically on Azure and GitHub Pages and added an Application Insights dashboard.",
+      "Ran a bug bash, refined the site with the team, and set it up for handoff.",
+    ],
+    role: {
+      title: "UX Engineer Intern",
+      summary: "I owned the Fluent Emoji Website from scoping through handoff. Working with my mentor and the design team, I designed and built the landing page, set up its hosting and metrics, and prepared it to ship as part of the Fluent 2 ecosystem after my internship.",
+    },
+    story: [
+      {
+        heading: "Learning the stack and the space",
+        paragraphs: [
+          "Before writing code, I needed to understand both the project and the tools behind it. I worked through internal and external courses on React, TypeScript, JavaScript, and APIs, and studied the ongoing projects in the Design Horizontals GitHub to see how the team builds and reviews work.",
+          "That groundwork let me form my own point of view on how the site should be architected, instead of copying a pattern that didn't fit.",
+        ],
+      },
+      {
+        heading: "Mapping what the site needed",
+        paragraphs: [
+          "With my mentor and the design team, I mapped the critical elements the landing page had to include for people to find an emoji and use it. Rather than cataloging every emoji by hand, I leveraged existing scripts to compile the emoji metadata, so the site could be driven by data that already existed.",
+          "From there, I designed the website architecture around those critical elements, so each feature had a clear place to live and the project could grow after I left.",
+        ],
+        figures: [{
+          images: [
+            {
+              src: "/Images/Case Studies/Fluent Emoji Website/light mode side panel.png",
+              alt: "Fluent Emoji Website in light mode with the Grinning face emoji selected. A side panel shows a large preview of the emoji, an SVG format selector, download and copy buttons, and its metadata: Unicode 1f600, group Smileys & Emotion, version 1.0, its glyph, and the keywords face, grin, and grinning face.",
+              width: 1947,
+              height: 1142,
+            },
+            {
+              src: "/Images/Case Studies/Fluent Emoji Website/dark mode side panel.png",
+              alt: "Fluent Emoji Website in dark mode with the Orangutan emoji selected. The side panel shows a large preview, an SVG format selector, download and copy buttons, and its metadata: Unicode 1f9a7, group Animals & Nature, version 12.0, its glyph, and the keywords ape and orangutan.",
+              width: 1945,
+              height: 1140,
+            },
+          ],
+          caption: "Selecting an emoji opens a details panel built from the compiled metadata: Unicode, group, version, glyph, and keywords.",
+        }],
+      },
+      {
+        heading: "Designing ways to find the right emoji",
+        paragraphs: [
+          "The core of the experience is finding the right emoji quickly. I designed and built a search bar that filters emoji by predefined keywords, and a category selector that lets people choose one or several categories to narrow the collection.",
+          "Because emoji show up on all kinds of backgrounds, I also added a night mode toggle, so people can preview how each emoji looks in light and dark mode before they use it.",
+        ],
+        figures: [
+          {
+            images: [{
+              src: "/Images/Case Studies/Fluent Emoji Website/hover state.png",
+              alt: "Fluent Emoji Website in light mode with the Food & Drink category chip highlighted below the search bar. The grid below is filtered to food emoji, including grapes, melon, watermelon, tangerine, lemon, banana, pineapple, mango, red apple, green apple, pear, peach, cherries, and strawberry.",
+              width: 1947,
+              height: 1145,
+            }],
+            caption: "Choosing a category, like Food & Drink, narrows the grid to just that group.",
+          },
+          {
+            images: [
+              {
+                src: "/Images/Case Studies/Fluent Emoji Website/light mode.png",
+                alt: "Fluent Emoji Website landing page in light mode: a colorful emoji banner, a search bar, a row of category chips with All selected, and a grid of Smileys & Emotion emoji on white cards.",
+                width: 1948,
+                height: 1148,
+              },
+              {
+                src: "/Images/Case Studies/Fluent Emoji Website/dark mode hover state.png",
+                alt: "Fluent Emoji Website in dark mode with the Animals & Nature category highlighted. Animal emoji such as monkey, gorilla, orangutan, dog, wolf, fox, raccoon, and cat sit on dark cards.",
+                width: 1944,
+                height: 1140,
+              },
+            ],
+            caption: "Night mode lets people preview emoji on light and dark backgrounds before they use them.",
+          },
+        ],
+      },
+      {
+        heading: "Building, hosting, and measuring",
+        paragraphs: [
+          "I built the site as a React application in TypeScript, JavaScript, and CSS that makes API calls for its data. I architected static hosting on Azure and on GitHub Pages through Microsoft EMU, so the site was easy to deploy and maintain.",
+          "To understand how the site would be used, I researched and configured Application Insights and built a dashboard that summarizes key metrics, including downloads and searches.",
+        ],
+      },
+      {
+        heading: "Testing and refining with the team",
+        paragraphs: [
+          "Once most of the functionality was in place, I ran a bug bash with members of the Innovation & Technology team. Their feedback, plus ongoing pull requests and code reviews, drove an iterative loop where I polished key functionality, performance, and styling.",
+          "I then brought the individual pieces together into one cohesive site and delegated outstanding tasks so the project could finish on time.",
+        ],
+      },
+      {
+        heading: "Handing it off",
+        paragraphs: [
+          "The landing page was built for a smooth transition after my internship, ready for future deployment as part of the broader Fluent 2 ecosystem.",
+          "I closed the project with a twenty-minute presentation and live demo. It walked through the technical process, from mapping critical elements and compiling emoji metadata to designing the architecture, and showed how the site expands the Fluent 2 ecosystem.",
+        ],
+      },
+    ],
+    impact: {
+      stats: [
+        { value: "MVP", label: "landing page delivered during my internship" },
+        { value: "3", label: "core features: search, category filters, and night mode" },
+      ],
+      points: [
+        "Made Fluent Emoji easy to search, filter by category, and preview in light and dark mode.",
+        "Set up the site to ship as part of the broader Fluent 2 ecosystem after my internship.",
+        "Gave the team an Application Insights dashboard with metrics on downloads and searches.",
+      ],
+    },
     barcode: "978-0-120-03",
     accent: "red",
   },
@@ -192,7 +316,7 @@ export const caseStudies: CaseStudyRecord[] = [
     slug: "component-workshop",
     title: "Component Workshop",
     category: "Website",
-    image: "/Images/Case Studies/fluent-emoji-magazine-cover2.svg",
+    image: "/Images/Case Studies/Fluent Emoji Website/fluent-emoji-magazine-cover2.svg",
     imageAlt: "Existing Fluent Emoji artwork used as a placeholder preview.",
     summary: "Placeholder for a future web engineering case study.",
     highlights: ["Placeholder Content", "Web Engineering"],

@@ -93,12 +93,16 @@ export default async function TrackPage({ params }: TrackPageProps) {
                     <div className="space-y-4 leading-relaxed text-walnut-700 dark:text-plaster/80">
                       {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     </div>
-                    {chapter.image && (
-                      <figure className="mt-6">
-                        <Image src={chapter.image.src} alt={chapter.image.alt} width={chapter.image.width} height={chapter.image.height} unoptimized={chapter.image.src.endsWith(".gif")} sizes="(max-width: 768px) 90vw, 768px" style={{ maxWidth: chapter.image.width }} className="mx-auto block h-auto w-full rounded-2xl shadow-[0_2px_8px_rgb(0_0_0/0.15)]" />
-                        {chapter.image.caption && <figcaption className="mt-3 text-center font-mono text-xs leading-relaxed text-walnut-700 dark:text-plaster/70">{chapter.image.caption}</figcaption>}
+                    {chapter.figures?.map((figure) => (
+                      <figure key={figure.images[0].src} className={figure.images.length > 1 ? "mt-6 lg:-mx-24" : "mt-6"}>
+                        <div className={figure.images.length > 1 ? "grid gap-4 sm:grid-cols-2" : undefined}>
+                          {figure.images.map((image) => (
+                            <Image key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized={image.src.endsWith(".gif")} sizes={figure.images.length > 1 ? "(max-width: 640px) 90vw, 480px" : "(max-width: 768px) 90vw, 768px"} style={image.displayWidth ? { maxWidth: image.displayWidth } : undefined} className="mx-auto block h-auto w-full rounded-2xl shadow-[0_2px_8px_rgb(0_0_0/0.15)]" />
+                          ))}
+                        </div>
+                        {figure.caption && <figcaption className="mt-3 text-center font-mono text-xs leading-relaxed text-walnut-700 dark:text-plaster/70">{figure.caption}</figcaption>}
                       </figure>
-                    )}
+                    ))}
                   </article>
                 ))}
               </section>
