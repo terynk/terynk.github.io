@@ -1,8 +1,13 @@
+export type StoryImage = { src: string; alt: string; width: number; height: number; caption?: string };
+
+export type StoryChapter = { heading: string; paragraphs: string[]; image?: StoryImage };
+
 export type CaseStudyRecord = {
   slug: string;
   title: string;
   masthead?: string;
   category: string;
+  date?: string;
   image: string;
   imageAlt: string;
   summary: string;
@@ -10,6 +15,10 @@ export type CaseStudyRecord = {
   subtitle: string;
   body: string;
   details: string[];
+  role?: { title: string; summary: string };
+  story?: StoryChapter[];
+  impact?: { stats?: { value: string; label: string }[]; points: string[] };
+  link?: { href: string; label: string };
   barcode?: string;
   accent: "pink" | "teak" | "red";
   placeholder?: boolean;
@@ -21,17 +30,95 @@ export const caseStudies: CaseStudyRecord[] = [
     title: "Fluent Theme Designer",
     masthead: "FLUENT THEME DESIGNER",
     category: "Figma Plugin",
-    image: "/Images/Case Studies/fluent-magazine-cover.svg",
+    date: "October – December 2025",
+    image: "/Images/Case Studies/Fluent Theme Designer/fluent-magazine-cover.svg",
     imageAlt: "Fluent Theme Designer magazine cover.",
-    summary: "Color science algorithms generating accessible contrast ramps for dynamic UI themes.",
-    highlights: ["WCAG AAA Color Ramp Math Engine", "React & Dynamic Tokens Architecture"],
-    subtitle: "Bridging the gap between color math algorithms and production UI themes",
-    body: "The Fluent Theme Designer was created to solve a persistent challenge in enterprise design systems: maintaining AAA WCAG contrast ratio compliance while allowing teams to dynamically customize brand color palettes across hundreds of web components.",
-    details: [
-      "Engineered real-time APCA and WCAG 2.1 color contrast evaluation algorithms in TypeScript.",
-      "Automated token generation feeding directly into Figma libraries and React component props.",
-      "Tested across 45+ Fluent UI components for dark/light mode parity.",
+    summary: "A public Figma plugin, published under Microsoft, that generates accessible brand and neutral color ramps for Fluent UI themes.",
+    highlights: [
+      "Figma Plugin API",
+      "TypeScript",
+      "fluent-theme-tools Integration",
+      "Color Ramp Generation",
+      "WCAG Accessibility",
+      "Design Tokens",
+      "Cross-Team Collaboration",
     ],
+    subtitle: "Process: from a color engine to a published Figma plugin",
+    body: "Teams building on Fluent UI needed to bring their own brand colors into the system, but creating color ramps by hand was slow and inconsistent. Hand-picked shades often missed accessibility contrast requirements, drifted from the Fluent Web UI kit, and produced themes that looked different from product to product. Designers needed a reliable way to generate accessible, predictable brand and neutral ramps directly in Figma, where they already work.",
+    details: [
+      "Integrated the fluent-theme-tools package, the color engine behind Fluent theming, into a Figma plugin built with TypeScript and the Figma Plugin API.",
+      "Turned its ramp-generation logic into a designer-facing workflow: enter a brand color and automatically generate accessible, consistent, and predictable brand and neutral color ramps, then apply them to Fluent 2 web UI kit components with one click.",
+      "Collaborated with the Fluent Web UI kit team so plugin outputs align with UI kit standards and drop into Fluent components without manual cleanup.",
+      "Prepared and published the plugin publicly to the Figma Community under Microsoft.",
+    ],
+    role: {
+      title: "UX Engineer",
+      summary: "I owned the plugin end to end: I took an existing color engine, turned it into a tool designers could use inside Figma, aligned it with the Fluent Web UI kit, and published it publicly under Microsoft.",
+    },
+    story: [
+      {
+        heading: "Starting from the color engine",
+        paragraphs: [
+          "The logic for building good Fluent color ramps already existed in fluent-theme-tools, the package behind Fluent theming. It could take a single brand color and produce an accessible, predictable ramp, but it lived in code. Designers, the people choosing brand colors, couldn't reach it from Figma, where they actually work.",
+          "So the question became: how do I put that engine in designers' hands without asking them to think about code at all?",
+        ],
+      },
+      {
+        heading: "Bringing it into Figma",
+        paragraphs: [
+          "I built a Figma plugin in TypeScript with the Figma Plugin API and integrated fluent-theme-tools directly into it. I kept the experience small: a designer enters one brand seed color and one neutral seed color, and the plugin generates complete brand and neutral ramps from them.",
+          "Because every ramp comes from the same engine, the results are consistent and predictable. The same seed color always produces the same ramp, and the ramps are built with accessible contrast in mind, so no one has to hand-pick shades or check each step on their own.",
+        ],
+        image: {
+          src: "/Images/Case Studies/Fluent Theme Designer/Fluent Designer.gif",
+          alt: "Animated walkthrough of the Fluent Theme Designer plugin. It opens on a welcome screen with three steps: open the Fluent 2 web UI kit, customize brand and neutral colors, and apply your theme. The designer then uses a color picker to change the brand seed color from Fluent blue, #0f6cbd, to pink, #bd0f6c, and the brand ramp regenerates. Next, the neutral seed color changes from #737782 to #89a3ec and the neutral ramp updates, ready for Apply Theme.",
+          width: 320,
+          height: 500,
+          caption: "Picking a new brand seed color regenerates the full brand ramp, and the neutral ramp updates the same way.",
+        },
+      },
+      {
+        heading: "Applying brand colors to components",
+        paragraphs: [
+          "Generating a ramp is only half the job. Designers need to see their brand on real components. Selecting Apply Theme maps the generated ramps onto the Fluent 2 web UI kit, so components like Button pick up the brand color across every style, size, and state at once while keeping accessible contrast.",
+          "If a designer wants to start over, Restore default returns the kit to the standard Fluent theme.",
+        ],
+        image: {
+          src: "/Images/Case Studies/Fluent Theme Designer/Theme Designer application.png",
+          alt: "The Fluent Theme Designer plugin panel beside the Fluent 2 Button component set. The panel shows a brand color ramp generated from seed color #3318b9 and a neutral ramp generated from #737782, with Restore default and Apply Theme buttons. Every Button variant, size, and state on the canvas is themed in the generated purple brand color.",
+          width: 2230,
+          height: 1352,
+          caption: "A brand seed color of #3318b9 applied to every Button style, size, and state in the Fluent 2 web UI kit.",
+        },
+      },
+      {
+        heading: "Aligning with the Fluent Web UI kit",
+        paragraphs: [
+          "A theme is only useful if it fits the system it's applied to. I worked with the Fluent Web UI kit team to make sure the plugin's outputs matched UI kit standards, so a themed kit still looks and behaves like Fluent, just in a team's own brand.",
+        ],
+      },
+      {
+        heading: "Shipping it to the community",
+        paragraphs: [
+          "Finally, I prepared the plugin for release and published it publicly to the Figma Community under Microsoft. What started as a code package is now a tool anyone building with Fluent can open in Figma, and it has reached over 3,000 people.",
+        ],
+      },
+    ],
+    impact: {
+      stats: [
+        { value: "3,000+", label: "people reached on the Figma Community" },
+        { value: "Public", label: "plugin published under Microsoft" },
+      ],
+      points: [
+        "Teams create consistent brand and neutral color ramps without hand-picking shades.",
+        "Generated ramps meet accessibility standards and match the Fluent Web UI kit, helping teams deliver visually unified interfaces.",
+        "Supports cohesive product experiences across Fluent UI, strengthening Microsoft's design language and accessibility standards.",
+      ],
+    },
+    link: {
+      href: "https://www.figma.com/community/plugin/1552432883348157011/fluent-theme-designer",
+      label: "View the plugin on Figma Community",
+    },
     barcode: "978-0-300-08",
     accent: "pink",
   },
@@ -77,7 +164,7 @@ export const caseStudies: CaseStudyRecord[] = [
     slug: "design-token-atlas",
     title: "Design Token Atlas",
     category: "Figma Plugin",
-    image: "/Images/Case Studies/fluent-magazine-cover.svg",
+    image: "/Images/Case Studies/Fluent Theme Designer/fluent-magazine-cover.svg",
     imageAlt: "Existing Fluent artwork used as a placeholder preview.",
     summary: "Placeholder for a future design systems case study.",
     highlights: ["Placeholder Content", "Design Systems"],

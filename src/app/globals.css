@@ -151,7 +151,8 @@ button { cursor: pointer; }
 [data-theme="evening"] .track-note { color: var(--color-coral-light); }
 .track-presentation[data-motion-paused="true"] * { animation-play-state: paused; }
 @keyframes record-to-platter {
-  0% { transform: translate(-238px, -45px) scale(.78) rotate(-28deg); }
+  0% { opacity: 0; transform: translate(0, -70px) scale(.86) rotate(-28deg); }
+  40% { opacity: 1; }
   68% { transform: translate(0, -16px) scale(1.03) rotate(4deg); }
   86% { transform: translate(0, 3px) scale(.99) rotate(0); }
   100% { transform: translate(0, 0) scale(1) rotate(0); }

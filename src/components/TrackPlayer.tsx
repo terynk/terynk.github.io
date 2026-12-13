@@ -3,14 +3,14 @@
 import { useState } from "react";
 import type { CaseStudyRecord } from "@/data/caseStudies";
 
-type TrackPlayerProps = Pick<CaseStudyRecord, "title" | "image" | "accent"> & { volume: number };
+type TrackPlayerProps = Pick<CaseStudyRecord, "title" | "accent" | "date"> & { volume: number };
 
-export default function TrackPlayer({ title, image, accent, volume }: TrackPlayerProps) {
+export default function TrackPlayer({ title, accent, date, volume }: TrackPlayerProps) {
   const [isMotionPaused, setIsMotionPaused] = useState(false);
   const trackNumber = String(volume).padStart(2, "0");
 
   return (
-    <section className="track-presentation py-8 sm:py-12" data-track-accent={accent} data-motion-paused={isMotionPaused} aria-labelledby="playing-title">
+    <section className="track-presentation pt-4 pb-8 sm:pt-6 sm:pb-10" data-track-accent={accent} data-motion-paused={isMotionPaused} aria-labelledby="track-title">
       <div className="mx-auto max-w-4xl text-center">
         <div className="track-notes mb-2 flex h-10 justify-center gap-5" aria-hidden="true">
           {[0, 1, 2].map((note) => (
@@ -21,14 +21,10 @@ export default function TrackPlayer({ title, image, accent, volume }: TrackPlaye
             </svg>
           ))}
         </div>
-        <p className="mb-4 font-mono text-xs font-bold tracking-widest text-walnut-700 uppercase dark:text-plaster/70">LP Vol. {trackNumber} / Now on the platter</p>
-        <h1 id="playing-title" className="font-serif text-4xl leading-tight font-bold text-balance sm:text-6xl">
-          <span className="text-vermilion-hover dark:text-coral-light">Playing</span> {title}
-        </h1>
       </div>
 
-      <div className="mx-auto mt-5 max-w-4xl">
-        <svg className="track-player-art block h-auto w-full" viewBox="0 0 640 360" fill="none" aria-hidden="true" focusable="false">
+      <div className="mx-auto max-w-xs sm:max-w-sm">
+        <svg className="track-player-art block h-auto w-full overflow-visible" viewBox="182 80 442 262" fill="none" aria-hidden="true" focusable="false">
           <ellipse cx="398" cy="329" rx="197" ry="12" fill="var(--color-walnut-900)" opacity=".1" />
           <rect x="232" y="310" width="38" height="18" rx="5" fill="var(--color-walnut-900)" />
           <rect x="541" y="310" width="38" height="18" rx="5" fill="var(--color-walnut-900)" />
@@ -50,12 +46,6 @@ export default function TrackPlayer({ title, image, accent, volume }: TrackPlaye
             </g>
           </g>
 
-          <g transform="rotate(-9 108 176)">
-            <rect x="24" y="88" width="168" height="184" rx="8" fill="var(--color-teak-dark)" />
-            <image href={image} x="32" y="96" width="152" height="168" preserveAspectRatio="xMidYMid slice" />
-            <rect x="32" y="96" width="152" height="168" rx="2" stroke="var(--color-oak-soft)" />
-          </g>
-
           <circle cx="540" cy="144" r="15" fill="var(--color-walnut-900)" />
           <circle cx="540" cy="144" r="10" fill="var(--color-plaster-muted)" />
           <g className="track-tonearm">
@@ -68,11 +58,15 @@ export default function TrackPlayer({ title, image, accent, volume }: TrackPlaye
           <text x="491" y="281" fill="var(--color-plaster-muted)" fontSize="10" fontFamily="var(--font-jakarta), sans-serif" letterSpacing="2">33 RPM</text>
         </svg>
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-walnut-700 dark:text-plaster/70">
-          <p>Side A / Track {trackNumber}</p>
+          {date ? <p>{date}</p> : <span />}
           <button type="button" aria-pressed={isMotionPaused} onClick={() => setIsMotionPaused((paused) => !paused)} className="track-motion-toggle min-h-11 rounded-full border border-oak/30 px-4 py-2 transition-colors hover:bg-plaster-dark motion-reduce:hidden dark:hover:bg-walnut-800">
             Pause motion
           </button>
         </div>
+      </div>
+
+      <div className="mx-auto mt-4 max-w-3xl text-center">
+        <h1 id="track-title" className="font-serif text-4xl leading-tight font-bold text-balance sm:text-5xl">{title}</h1>
       </div>
     </section>
   );
