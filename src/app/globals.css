@@ -91,17 +91,14 @@ button { cursor: pointer; }
 }
 .living-room-scene { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .room-ceiling { position: absolute; inset: 0 0 auto; height: 1.25rem; border-bottom: 1px solid var(--color-oak); background: var(--color-teak); opacity: .14; }
-.room-window { position: absolute; top: 9.5rem; left: clamp(1.5rem, 4vw, 5rem); width: clamp(6rem, 12vw, 11rem); opacity: .4; }
-.room-window svg { width: 100%; height: auto; }
-.room-window { --gnrc-color-background-brand-subtle: var(--color-warmblue-soft); }
 .room-floor { position: absolute; inset: auto 0 0; height: 4.5rem; border-top: 2px solid var(--color-oak-soft); background: var(--card-bg); opacity: .6; }
-.room-floor-plant { position: absolute; bottom: 3rem; left: clamp(.5rem, 2vw, 2rem); width: clamp(9rem, 18vw, 17rem); height: auto; }
+.room-floor-plant { position: absolute; bottom: 3rem; left: clamp(.5rem, 2vw, 2rem); width: clamp(8rem, 16vw, 15rem); height: auto; }
 .room-hanging-plant { --hanging-drop-duration: 1.3s; --hanging-growth-start: calc(var(--hero-scene-delay) + var(--hanging-drop-duration)); position: absolute; top: 0; right: clamp(.5rem, 1.5vw, 1.5rem); width: clamp(7rem, 15vw, 12rem); height: auto; }
 .hanging-planter { animation: hanging-planter-drop var(--hanging-drop-duration) linear var(--hero-scene-delay) both; }
 .hanging-growth { animation: hanging-growth-reveal 0s var(--hanging-growth-start) both; }
-.hanging-vine, .monstera-stem { stroke-dasharray: 1; stroke-dashoffset: 0; animation: plant-stem-grow 2.8s ease-in-out both; }
+.hanging-vine, .monstera-stalk { stroke-dasharray: 1; stroke-dashoffset: 0; animation: plant-stem-grow 2.8s ease-in-out both; }
 .hanging-vine { stroke-dasharray: 2; animation-name: hanging-vine-grow; }
-.monstera-stem { animation-duration: 1.2s; }
+.monstera-stalk { animation-duration: 1.2s; }
 .hanging-leaf, .monstera-leaf { transform-box: view-box; animation: plant-leaf-unfurl .65s cubic-bezier(.22, 1, .36, 1) both; }
 .hanging-vine, .hanging-leaf { animation-delay: var(--hanging-growth-start); }
 .monstera-leaf { transform-origin: 0 0; animation-duration: 1s; }
@@ -130,7 +127,7 @@ button { cursor: pointer; }
   from { transform: scale(0) rotate(-18deg); }
   to { transform: scale(1) rotate(0); }
 }
-.room-bookcase { position: absolute; right: clamp(.5rem, 1.5vw, 2rem); bottom: 3rem; width: clamp(10rem, 21vw, 19rem); height: auto; overflow: visible; }
+.room-bookcase { position: absolute; right: clamp(.5rem, 1.5vw, 2rem); bottom: 3rem; width: clamp(9rem, 18vw, 16rem); height: auto; overflow: visible; }
 .room-book { transform-box: fill-box; transform-origin: center; animation: room-book-fly-in .9s cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes room-book-fly-in {
   0% { opacity: 0; transform: translate(-100px, -100px) rotate(-18deg); }
@@ -139,7 +136,6 @@ button { cursor: pointer; }
   100% { opacity: 1; transform: translate(0, 0) rotate(0); }
 }
 [data-theme="evening"] .living-room-hero { --gnrc-color-surface-neutral-nearer: var(--color-walnut-800); --gnrc-color-surface-neutral-near: var(--color-oak-soft); --gnrc-color-stroke-neutral-loud: var(--color-teak-dark); --gnrc-color-foreground-success-primary: var(--color-fern-light); --gnrc-color-background-success-subtle: var(--color-fern); }
-[data-theme="evening"] .room-window { --gnrc-color-background-brand-subtle: var(--color-warmblue-dark); opacity: .3; }
 @keyframes spin-record { to { transform: rotate(360deg); } }
 .track-presentation { --track-accent: var(--color-vermilion); --record-arrival: 1.35s; --tonearm-duration: .65s; }
 .track-presentation[data-track-accent="pink"] { --track-accent: var(--color-coral); }
@@ -179,14 +175,13 @@ button { cursor: pointer; }
   .work-carousel-page { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 79.99rem) {
-  .room-window { display: none; }
   .room-hanging-plant { right: .75rem; width: 5rem; opacity: .65; }
 }
 @media (max-width: 63.99rem) {
   .living-room-hero { min-height: auto; padding: 10rem 1.25rem 16rem; }
   .living-room-copy { gap: 1.5rem; }
   .living-room-title { font-size: clamp(2.25rem, 7vw, 3.5rem); }
-  .room-floor-plant { width: 7rem; bottom: 3rem; left: .75rem; }
+  .room-floor-plant { width: 7rem; bottom: 3rem; left: .5rem; }
   .room-bookcase { width: 10rem; right: .5rem; bottom: 3rem; }
 }
 @media (prefers-reduced-motion: reduce) {

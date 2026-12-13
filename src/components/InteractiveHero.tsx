@@ -9,7 +9,7 @@ export default function InteractiveHero() {
           I build and design for the person on the <span className="hero-wave-word font-normal text-vermilion italic">other</span> side of the screen.
         </h1>
         <p className="living-room-description mx-auto max-w-2xl text-lg leading-relaxed font-normal text-walnut-700/80 sm:text-xl dark:text-plaster/80">
-          Design systems engineer at Microsoft Fluent. Blending mid-century design principles, warm tactile interaction models, and production-grade accessibility.
+          Design systems engineer at Microsoft Fluent. I bridge design and code, building accessible, polished experiences from Figma plugins to production UI.
         </p>
         <div className="living-room-actions flex justify-center pt-2">
           <a href="#work" className="flex items-center gap-2 rounded-2xl bg-vermilion px-7 py-3.5 font-serif font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-vermilion-hover">

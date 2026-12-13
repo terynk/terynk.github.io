@@ -19,8 +19,8 @@ const filters = [
 const skills = [
   { title: "01. Design systems that scale", description: "I turn design decisions into reusable tokens, components, and dynamic themes, keeping experiences consistent from Figma to production.", color: "border-l-vermilion", text: "text-vermilion-hover dark:text-coral-light" },
   { title: "02. Tools that connect design & code", description: "I build Figma plugins and automate component workflows to reduce repetitive work and make design intent easier to carry into code.", color: "border-l-warmblue", text: "text-warmblue dark:text-warmblue-soft" },
-  { title: "03. Prototypes that make ideas tangible", description: "I use React and TypeScript to turn concepts into working interactions, so the details can be explored in the browser, not just on a canvas.", color: "border-l-coral", text: "text-vermilion-hover dark:text-coral-light" },
-  { title: "04. Accessibility from the start", description: "I build color contrast, keyboard interactions, and light and dark theme support into the experience, rather than treating them as finishing touches.", color: "border-l-oak", text: "text-walnut-800 dark:text-oak-soft" },
+  { title: "03. Prototypes that make ideas tangible", description: "I use React and TypeScript to turn concepts into working interactions, so the details can be explored in the browser, not just on a canvas.", color: "border-l-oak", text: "text-walnut-800 dark:text-oak-soft" },
+  { title: "04. Accessibility from the start", description: "I build color contrast, keyboard interactions, and light and dark theme support into the experience, rather than treating them as finishing touches.", color: "border-l-coral", text: "text-vermilion-hover dark:text-coral-light" },
 ];
 
 function subscribeToTheme(onChange: () => void) {
@@ -151,7 +151,6 @@ export default function Home() {
               </p>
               <h2 id="work-title" className="font-serif text-3xl font-bold text-walnut-800 sm:text-5xl dark:text-plaster">Selected Case Studies</h2>
             </div>
-            <p className="mt-4 max-w-md text-sm text-walnut-700/80 md:mt-0 dark:text-plaster/80">Bridging the gap between design systems and production code. Explore the case studies below to see how these interactive experiences were built.</p>
           </div>
           <div data-scroll-reveal className="mb-10 flex flex-wrap gap-2.5" role="group" aria-label="Filter case studies">
             {filters.map((item) => <button key={item.value} type="button" aria-pressed={filter === item.value} onClick={() => setFilter(item.value)} className={`rounded-xl px-4.5 py-2 text-xs font-bold transition ${filter === item.value ? "bg-vermilion text-white shadow" : "bg-plaster-dark text-walnut-800 hover:bg-vermilion hover:text-white dark:bg-walnut-700 dark:text-plaster"}`}>{item.label}</button>)}

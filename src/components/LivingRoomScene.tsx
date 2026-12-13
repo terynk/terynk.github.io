@@ -1,41 +1,38 @@
+const monsteraLeaf = "M0 0C-14 16-34 11-43-7L-18-21C-13-24-15-29-20-27L-49-16C-54-27-53-37-48-46L-20-44C-14-44-14-50-20-51L-47-55C-43-67-34-78-26-84L-11-64C-7-60-3-64-6-69L-21-88C-14-97-6-104 0-115C6-104 14-97 21-88L6-69C3-64 7-60 11-64L26-84C34-78 43-67 47-55L20-51C14-50 14-44 20-44L48-46C53-37 54-27 49-16L20-27C15-29 13-24 18-21L43-7C34 11 14 16 0 0ZM-11-39C-17-40-21-32-17-28C-11-25-6-35-11-39ZM11-60C6-57 8-46 13-47C20-49 17-62 11-60Z";
+
 const monsteraLeaves = [
-  { stem: "M140 310C130 252 144 195 148 151", transform: "translate(148 151) rotate(8)", color: "var(--gnrc-color-foreground-success-primary)", delay: ".3s" },
-  { stem: "M140 310C125 262 109 233 90 207", transform: "translate(90 207) rotate(-32) scale(.82)", color: "var(--gnrc-color-background-success-loud)", delay: ".55s" },
-  { stem: "M140 310C151 272 171 240 195 216", transform: "translate(195 216) rotate(38) scale(.85)", color: "var(--gnrc-color-background-success-subtle)", delay: ".8s" },
-  { stem: "M140 310C133 297 128 288 121 282", transform: "translate(121 282) rotate(-61) scale(.8)", color: "var(--gnrc-color-foreground-success-primary)", delay: "1.1s" },
-  { stem: "M140 310Q147 299 157 291", transform: "translate(157 291) rotate(65) scale(.75)", color: "var(--gnrc-color-background-success-subtle)", delay: "1.4s" },
-  { stem: "M140 310Q150 276 146 245", transform: "translate(146 245) rotate(-10) scale(.78)", color: "var(--gnrc-color-foreground-success-primary)", delay: "1.7s" },
+  { x: 108, y: 0, rotate: 12, scale: 1.3, color: "var(--gnrc-color-background-success-subtle)", delay: "1.6s" },
+  { x: 50, y: 90, rotate: -44, scale: 1.05, color: "var(--gnrc-color-foreground-success-primary)", delay: "1.45s" },
+  { x: 166, y: 95, rotate: 48, scale: 1.1, color: "var(--gnrc-color-background-success-loud)", delay: "1.3s" },
+  { x: 74, y: 195, rotate: -22, scale: 1.25, color: "var(--gnrc-color-background-success-subtle)", delay: "1.15s" },
+  { x: 140, y: 200, rotate: 22, scale: 1.2, color: "var(--gnrc-color-foreground-success-primary)", delay: "1s" },
+  { x: 44, y: 285, rotate: -62, scale: .9, color: "var(--gnrc-color-background-success-loud)", delay: ".85s" },
+  { x: 160, y: 292, rotate: 66, scale: .95, color: "var(--gnrc-color-background-success-subtle)", delay: ".7s" },
 ];
 
 export default function LivingRoomScene() {
   return (
     <div className="living-room-scene" aria-hidden="true">
       <div className="room-ceiling" />
-      <div className="room-window">
-        <svg viewBox="0 0 180 300" fill="none" focusable="false">
-          <path d="M12 288V96a78 78 0 0 1 156 0v192H12Z" fill="var(--gnrc-color-surface-neutral-near)" stroke="var(--gnrc-color-stroke-neutral-soft)" strokeWidth="5" />
-          <path d="M24 276V96a66 66 0 0 1 132 0v180H24Z" fill="var(--gnrc-color-background-brand-subtle)" />
-          <path d="M90 26v250M24 139h132" stroke="var(--gnrc-color-surface-neutral-nearer)" strokeWidth="7" />
-          <path d="M4 290h172" stroke="var(--gnrc-color-stroke-neutral-soft)" strokeWidth="8" strokeLinecap="round" />
-        </svg>
-      </div>
       <div className="room-floor" />
-      <svg className="room-floor-plant" viewBox="0 0 280 480" fill="none" focusable="false">
-        <path d="m88 360-12 103m113-103 12 103M82 421h113" stroke="var(--gnrc-color-stroke-neutral-loud)" strokeWidth="7" strokeLinecap="round" />
-        <path d="M70 310h140l-22 115H92L70 310Z" fill="var(--gnrc-color-surface-neutral-near)" stroke="var(--gnrc-color-stroke-neutral-loud)" strokeWidth="5" />
-        <path d="M71 310h138l-9 30H78l-7-30Z" fill="var(--gnrc-color-background-brand-loud)" />
-        <ellipse cx="140" cy="310" rx="69" ry="12" fill="var(--gnrc-color-background-neutral-soft)" />
-        {monsteraLeaves.map((leaf) => (
-          <g key={leaf.transform}>
-            <path className="monstera-stem" pathLength={1} d={leaf.stem} stroke="var(--gnrc-color-foreground-success-primary)" strokeWidth="4" strokeLinecap="round" style={{ animationDelay: `calc(var(--hero-scene-delay) + ${leaf.delay})` }} />
-            <g transform={leaf.transform}>
-              <g className="monstera-leaf" style={{ animationDelay: `calc(var(--hero-scene-delay) + ${leaf.delay} + .9s)` }}>
-                <path fill={leaf.color} fillRule="evenodd" d="M0 0C-14 16-34 11-43-7L-18-21C-13-24-15-29-20-27L-49-16C-54-27-53-37-48-46L-20-44C-14-44-14-50-20-51L-47-55C-43-67-34-78-26-84L-11-64C-7-60-3-64-6-69L-21-88C-14-97-6-104 0-115C6-104 14-97 21-88L6-69C3-64 7-60 11-64L26-84C34-78 43-67 47-55L20-51C14-50 14-44 20-44L48-46C53-37 54-27 49-16L20-27C15-29 13-24 18-21L43-7C34 11 14 16 0 0ZM-11-39C-17-40-21-32-17-28C-11-25-6-35-11-39ZM11-60C6-57 8-46 13-47C20-49 17-62 11-60Z" />
-                <path d="M0 0C-3-31 3-72 0-105" stroke="var(--gnrc-color-background-success-loud)" strokeWidth="1.5" strokeLinecap="round" />
+      <svg className="room-floor-plant" viewBox="-50 -165 320 725" fill="none" focusable="false">
+        <g className="monstera-plant">
+          {monsteraLeaves.map((leaf) => (
+            <path key={`stalk-${leaf.x}-${leaf.y}`} className="monstera-stalk" pathLength={1} d={`M100 452Q${(100 + leaf.x) / 2} ${(452 + leaf.y) / 2 + 40} ${leaf.x} ${leaf.y}`} stroke="var(--gnrc-color-background-success-subtle)" strokeWidth="3.5" strokeLinecap="round" style={{ animationDelay: `calc(var(--hero-scene-delay) + ${leaf.delay} - .6s)` }} />
+          ))}
+          {monsteraLeaves.map((leaf) => (
+            <g key={`leaf-${leaf.x}-${leaf.y}`} transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.rotate}) scale(${leaf.scale})`}>
+              <g className="monstera-leaf" style={{ animationDelay: `calc(var(--hero-scene-delay) + ${leaf.delay})` }}>
+                <path fill={leaf.color} fillRule="evenodd" d={monsteraLeaf} />
+                <path d="M0 0C-3-31 3-72 0-105" stroke="var(--gnrc-color-surface-neutral-nearer)" strokeWidth="1.5" strokeLinecap="round" opacity=".4" />
               </g>
             </g>
-          </g>
-        ))}
+          ))}
+          <rect x="45" y="448" width="110" height="100" rx="6" fill="var(--color-plaster-muted)" />
+          <rect x="118" y="448" width="37" height="100" rx="6" fill="var(--gnrc-color-stroke-neutral-loud)" opacity=".08" />
+          <ellipse cx="100" cy="450" rx="52" ry="7" fill="var(--gnrc-color-stroke-neutral-loud)" />
+        </g>
+
       </svg>
       <svg className="room-hanging-plant" viewBox="0 0 200 390" fill="none" focusable="false">
         <g className="hanging-planter">
