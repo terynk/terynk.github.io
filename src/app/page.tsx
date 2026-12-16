@@ -12,8 +12,8 @@ const sections = ["Work", "About", "Contact"];
 const filters = [
   { value: "all", label: "All Sleeves" },
   { value: "Product Redesign", label: "Product" },
-  { value: "Figma Plugin", label: "Design Systems" },
-  { value: "Sandbox Prototype", label: "Prototypes" },
+  { value: "Sandbox Prototype", label: "Design Systems" },
+  { value: "Figma Plugin", label: "Tooling" },
   { value: "Website", label: "Websites" },
 ];
 const skills = [
