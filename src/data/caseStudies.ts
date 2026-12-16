@@ -1,6 +1,6 @@
 export type StoryImage = { src: string; alt: string; width: number; height: number; displayWidth?: number; label?: string };
 
-export type StoryFigure = { images: StoryImage[]; caption?: string };
+export type StoryFigure = { images: StoryImage[]; caption?: string; columns?: 2 | 3 | 4 };
 
 export type StoryChapter = { heading: string; paragraphs: string[]; figures?: StoryFigure[] };
 
@@ -17,7 +17,7 @@ export type CaseStudyRecord = {
   subtitle: string;
   body: string;
   details: string[];
-  role?: { title: string; summary: string };
+  role?: { title?: string; summary: string };
   story?: StoryChapter[];
   impact?: { stats?: { value: string; label: string }[]; points: string[] };
   link?: { href: string; label: string };
@@ -431,18 +431,130 @@ export const caseStudies: CaseStudyRecord[] = [
     accent: "red",
   },
   {
-    slug: "design-token-atlas",
-    title: "Design Token Atlas",
+    slug: "icon-scaling-tool",
+    title: "Icon Scaling Tool",
+    masthead: "ICON SCALING TOOL",
     category: "Figma Plugin",
-    image: "/Images/Case Studies/Fluent Theme Designer/fluent-magazine-cover.svg",
-    imageAlt: "Existing Fluent artwork used as a placeholder preview.",
-    summary: "Placeholder for a future design systems case study.",
-    highlights: ["Placeholder Content", "Design Systems"],
-    subtitle: "A future look inside a design token workflow",
-    body: "This is a placeholder case study to demonstrate the work carousel. The artwork is reused for this preview; replace it and this sample copy with a future project's story.",
-    details: ["Add the project challenge and your role.", "Describe the design and engineering approach.", "Share outcomes when the case study is ready."],
+    image: "/Images/Case Studies/Icon Scaling Tool/icon-scaling-magazine-cover.svg",
+    imageAlt: "Icon Scaling Tool magazine cover.",
+    summary: "An internal Figma plugin that turns one app icon template into 187 export-ready Marketing, Windows, Android, and Apple assets.",
+    highlights: [
+      "Figma Plugin API",
+      "Icon Production",
+      "Asset Export Automation",
+      "UI Redesign",
+      "ESLint & Prettier",
+      "Designer Collaboration",
+    ],
+    subtitle: "Process: from manual exports to one-click icon generation",
+    body: "Every Microsoft app needs its icon delivered in many sizes and formats: marketing assets plus platform-specific sets for Windows, Android, and Apple. Producing them meant updating templates and icons by hand and setting export options one icon at a time. The process was slow, easy to get wrong, and had no consistent timeline, so stakeholder teams couldn't count on when their assets would arrive or whether they'd match the brand.",
+    details: [
+      "Implemented and published Version 20 of the Icon Scaling Tool to Microsoft Design Tools in Figma.",
+      "Designed and built a new tab that generates 187 Marketing, Windows, Android, and Apple assets, each with pre-assigned export settings, from an App production icon template.",
+      "Established a consistent icon production procedure with a defined timeframe for delivering assets to stakeholder teams.",
+      "Configured ESLint and Prettier for the figma-icon-generator repository, then redesigned the plugin UI and published Version 22.",
+    ],
+    role: {
+      summary: "I designed and built the plugin's new asset generation tab, shaped the icon production process around it, and later redesigned the tool's interface, working with designers throughout to make sure it produced what they expected.",
+    },
+    story: [
+      {
+        heading: "The cost of doing it by hand",
+        paragraphs: [
+          "A single app icon doesn't ship as a single file. It has to be produced at every size and format that marketing pages, Windows, Android, and Apple need. Before this work, designers built those assets by hand, kept templates up to date manually, and configured export settings for each icon individually.",
+          "That made every icon update a slow, repetitive task, and small inconsistencies could slip in from one platform to the next. There was also no clear answer to a simple question from stakeholder teams: when will our icons be ready?",
+        ],
+      },
+      {
+        heading: "Shipping Version 20",
+        paragraphs: [
+          "The Icon Scaling Tool is a Figma plugin published to Microsoft Design Tools in Figma, the space designated for app and product icon generation. I implemented and published Version 20, building on the existing tool so designers could keep working in the place they already knew.",
+        ],
+      },
+      {
+        heading: "One template, 187 assets",
+        paragraphs: [
+          "The heart of Version 20 is a new tab I designed and developed. A designer selects icons from an App production icon template, and the plugin generates the full set of Marketing, Windows, Android, and Apple assets from it.",
+          "Each generation creates 187 assets, and every one comes with its export settings already assigned. Designers no longer adjust export options icon by icon; the output is ready to export the moment it's created.",
+        ],
+        figures: [
+          {
+            images: [
+              { src: "/Images/Case Studies/Icon Scaling Tool/Icon Scaling.gif", alt: "Screen recording of the Icon Scaling Tool's App Icon tab next to an App icon production template in Figma. The designer selects the template's 34 icon variants, the tab shows Ready to Generate with an icon preview, and clicking Generate shows a Generating Template loading state.", width: 2164, height: 1544 },
+            ],
+            caption: "The App Icon tab generates every platform asset from a single App icon production template.",
+          },
+          {
+            images: [
+              { src: "/Images/Case Studies/Icon Scaling Tool/Icon Scaling end.png", alt: "The generated output in Figma, grouped into Assets, Windows, Apple, and Android boards. Windows includes app icon, store, badge, splash screen, and tile sizes; Apple includes App Store, iOS, iPadOS, and macOS icons; Android includes app store and adaptive icons.", width: 1914, height: 1564 },
+            ],
+            caption: "The end result: Marketing, Windows, Apple, and Android assets, each with export settings already assigned.",
+          },
+        ],
+      },
+      {
+        heading: "Turning a tool into a process",
+        paragraphs: [
+          "Automation only helps if people can rely on it, so I used the tool to establish a consistent procedure for producing icons. With generation and export settings handled by the plugin, I could also quantify how long asset delivery takes and give stakeholder teams a clear timeframe.",
+          "The manual work of generating and updating templates and icons by hand went away. Icon updates now move faster, and because every asset comes from the same template and settings, the results stay consistent with the brand.",
+        ],
+      },
+      {
+        heading: "Designing with designers",
+        paragraphs: [
+          "The people using this tool are designers, so they shaped it from the start. I met with designers every two weeks for iterative feedback on the plugin's UI and UX, checking that its outputs matched what they expected and that its interactions felt natural.",
+        ],
+      },
+      {
+        heading: "Cleaning up the code",
+        paragraphs: [
+          "As the plugin grew, so did its codebase. I configured ESLint and Prettier in the figma-icon-generator repository so new and existing code followed one consistent format, style, and set of lint rules, making the project easier to review and maintain.",
+        ],
+      },
+      {
+        heading: "A fresh interface in Version 22",
+        paragraphs: [
+          "With a solid foundation in place, I turned to the interface itself. For Version 22, I completely redesigned the old UI and applied new styles across the whole tool, then published the update.",
+          "The overhaul made the plugin easier to use and streamlined its workflow, so designers spend less time navigating the tool and more time on the icons themselves.",
+          "I designed the new flows around one simple pattern. Each starts by asking the designer to select icons on the canvas, shows a live count of what's selected, and keeps the main action disabled until there's something to act on. In the Scaling flow, the designer then chooses all sizes or picks specific ones from 12 to 48 before generating.",
+          "The Export flow follows the same steps, so once someone learns one tab they already know the other. After selecting icons, the designer can open additional actions to export metadata or upload the icons to GitHub along with the export.",
+        ],
+        figures: [
+          {
+            columns: 4,
+            images: [
+              { src: "/Images/Case Studies/Icon Scaling Tool/Home.svg", alt: "Icon Scaling Tool plugin home screen with tabs for Scaling, App Icon, Export, Help, and About, and an empty state reading Select one or multiple icons to add.", width: 312, height: 576, label: "1. Start" },
+              { src: "/Images/Case Studies/Icon Scaling Tool/Home 2.svg", alt: "Scaling tab with 0 selected, a prompt to select icons for generation, and the Generate button disabled.", width: 312, height: 576, label: "2. Select" },
+              { src: "/Images/Case Studies/Icon Scaling Tool/Home 3.svg", alt: "Scaling tab with 9 selected OneNote icons in a grid, an All sizes chip, and the Generate button enabled.", width: 312, height: 576, label: "3. Review" },
+              { src: "/Images/Case Studies/Icon Scaling Tool/Home 4.svg", alt: "Scaling tab with the Size panel expanded, showing size chips for All sizes, 12, 16, 20, 24, 28, 32, and 48.", width: 312, height: 576, label: "4. Choose sizes" },
+            ],
+            caption: "The Scaling flow: select icons on the canvas, review the selection, choose sizes, and generate.",
+          },
+          {
+            columns: 3,
+            images: [
+              { src: "/Images/Case Studies/Icon Scaling Tool/Export.svg", alt: "Export tab with 0 selected, a prompt to select icons for export, and the Export button disabled.", width: 312, height: 576, label: "1. Select" },
+              { src: "/Images/Case Studies/Icon Scaling Tool/Export 2.svg", alt: "Export tab with 9 selected OneNote icons in a grid, a collapsed Export Settings panel, and the Export button enabled.", width: 312, height: 576, label: "2. Review" },
+              { src: "/Images/Case Studies/Icon Scaling Tool/Export 3.svg", alt: "Export tab with the Additional actions panel expanded, showing Export Metadata selected and an Upload to GitHub option.", width: 312, height: 576, label: "3. Add actions" },
+            ],
+            caption: "The Export flow uses the same steps, with optional actions to export metadata or upload to GitHub.",
+          },
+        ],
+      },
+    ],
+    impact: {
+      stats: [
+        { value: "187", label: "export-ready assets created in each generation" },
+        { value: "4", label: "asset sets: Marketing, Windows, Android, and Apple" },
+      ],
+      points: [
+        "Removed the need to set export options icon by icon, and to generate and update templates and icons by hand.",
+        "Gave stakeholder teams a consistent icon production process with a defined delivery timeframe.",
+        "Kept icons consistent with the brand across every platform, and made the tool easier to use with a redesigned interface in Version 22.",
+      ],
+    },
+    barcode: "978-0-187-04",
     accent: "pink",
-    placeholder: true,
   },
   {
     slug: "interaction-playground",

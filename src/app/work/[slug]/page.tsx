@@ -79,8 +79,10 @@ export default async function TrackPage({ params }: TrackPageProps) {
             {study.role && (
               <section aria-labelledby="track-role" className="rounded-3xl border border-oak/30 bg-plaster-dark p-6 dark:bg-walnut-800">
                 <h2 id="track-role" className="mb-2 font-serif text-2xl leading-snug font-bold">My Role</h2>
-                <p className="font-mono text-sm font-bold tracking-widest text-vermilion-hover uppercase dark:text-coral-light">{study.role.title}</p>
-                <p className="mt-3 leading-relaxed">{study.role.summary}</p>
+                {study.role.title && (
+                  <p className="mb-3 font-mono text-sm font-bold tracking-widest text-vermilion-hover uppercase dark:text-coral-light">{study.role.title}</p>
+                )}
+                <p className="leading-relaxed">{study.role.summary}</p>
               </section>
             )}
             {study.story ? (
@@ -95,7 +97,7 @@ export default async function TrackPage({ params }: TrackPageProps) {
                     </div>
                     {chapter.figures?.map((figure) => (
                       <figure key={figure.images[0].src} className={figure.images.length > 1 ? "mt-6 lg:-mx-24" : "mt-6"}>
-                        <div className={figure.images.length > 1 ? "grid gap-4 sm:grid-cols-2" : undefined}>
+                        <div className={figure.images.length > 1 ? `grid gap-4 ${figure.columns === 4 ? "grid-cols-2 sm:grid-cols-4" : figure.columns === 3 ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-2"}` : undefined}>
                           {figure.images.map((image) => (
                             <div key={image.src}>
                               {image.label && <p className="mb-2 text-center font-mono text-xs font-bold tracking-widest text-walnut-700 uppercase dark:text-plaster/70">{image.label}</p>}
