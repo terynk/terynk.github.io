@@ -24,6 +24,7 @@ export type CaseStudyRecord = {
   barcode?: string;
   accent: "pink" | "teak" | "red";
   placeholder?: boolean;
+  layout?: "grid";
 };
 
 export const caseStudies: CaseStudyRecord[] = [
@@ -556,5 +557,76 @@ export const caseStudies: CaseStudyRecord[] = [
     },
     barcode: "978-0-187-04",
     accent: "pink",
+  },
+  {
+    slug: "responsive-grid-layouts",
+    title: "Responsive Grid Layouts",
+    masthead: "RESPONSIVE GRIDS",
+    category: "Sandbox Prototype",
+    date: "April – May 2025",
+    image: "/Images/Case Studies/Responsive Layout/responsive-layout-magazine-cover.svg",
+    imageAlt: "Responsive Grid Layouts magazine cover.",
+    layout: "grid",
+    summary: "Responsive layout explorations for Copilot product screens, from landing pages to Copilot Search, with side chat and navigation that adapt to every screen size.",
+    highlights: [
+      "Responsive Grid Systems",
+      "Breakpoint Strategy",
+      "Layout Prototyping",
+      "Side Chat & Navigation",
+      "Copilot Search",
+    ],
+    subtitle: "Process: designing layouts that adapt across Copilot screens",
+    body: "Copilot product screens hold many kinds of content, from landing pages to search results, and each one has to work across a wide range of device sizes. A layout that works for one screen can break down on the next, especially once side chat and navigation start competing for space with the content. Copilot needed layouts that could flex with their content and context instead of fitting just one case.",
+    details: [
+      "Designed layouts for Copilot product screens where specific grid columns dynamically span content based on context.",
+      "Experimented with breakpoint percentages to optimize how side chat and navigation behave as the screen size changes.",
+      "Mocked landing pages and current Copilot Search specs to test the layouts against current and future use cases.",
+      "Built prototypes that convey responsive layout ideas and serve as future reference material for the product.",
+    ],
+    role: {
+      summary: "I designed and prototyped different layouts for Copilot product screens, exploring how columns, breakpoints, side chat, and navigation could adapt, and tested those ideas against landing pages and Copilot Search specs.",
+    },
+    story: [
+      {
+        heading: "One product, many screens",
+        paragraphs: [
+          "Copilot screens don't all look the same. A landing page, a search experience, and a screen with side chat open each ask something different of the layout, and every one of them has to work from a small screen to a large one.",
+          "A rigid grid forces those screens into the same shape. I wanted to design layouts where the grid itself could respond, making room for the content rather than the other way around.",
+        ],
+      },
+      {
+        heading: "Columns that span with context",
+        paragraphs: [
+          "I started with the grid's columns. Instead of treating every column the same, I designed layouts where specific columns dynamically span content based on context, so a piece of content could take up more or less of the screen depending on what surrounded it and how much space was available.",
+        ],
+      },
+      {
+        heading: "Tuning the breakpoints",
+        paragraphs: [
+          "Side chat and navigation are the parts of a Copilot screen most likely to crowd the content. I experimented with breakpoint percentages to find where each should change its behavior, aiming for transitions that feel responsive and intuitive rather than abrupt.",
+        ],
+      },
+      {
+        heading: "Designing for real Copilot screens",
+        paragraphs: [
+          "Layout ideas are easiest to trust when they hold up against real screens. I mocked landing pages and the current Copilot Search specs in each layout, checking that the designs adapted to what Copilot needs today and could stretch to fit future use cases.",
+        ],
+      },
+      {
+        heading: "A reference for what comes next",
+        paragraphs: [
+          "These prototypes were built to communicate. Each layout conveys a different responsive idea, giving the team something concrete to react to, and together they serve as reference material for future Copilot screens.",
+        ],
+      },
+    ],
+    impact: {
+      points: [
+        "Laid the groundwork for more flexible and scalable layouts across Copilot product screens.",
+        "Helped Copilot screens support diverse content types and device sizes.",
+        "Created prototypes that convey responsive layout ideas and serve as future reference material for the product.",
+      ],
+    },
+    barcode: "978-0-100-05",
+    accent: "red",
   },
 ];

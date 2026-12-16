@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CaseStudyNav from "@/components/CaseStudyNav";
+import ContentGrid from "@/components/grid/ContentGrid";
+import GridPlayground from "@/components/grid/GridPlayground";
+import StoryFigures from "@/components/StoryFigures";
 import TrackPlayer from "@/components/TrackPlayer";
 import { caseStudies } from "@/data/caseStudies";
 
@@ -33,19 +36,23 @@ export default async function TrackPage({ params }: TrackPageProps) {
   const previousTrack = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length];
   const nextTrack = caseStudies[(index + 1) % caseStudies.length];
 
+  const isGrid = study.layout === "grid";
+  const ContentColumn = isGrid ? ContentGrid : "div";
+  const pagePadding = isGrid ? "px-4" : "px-5 sm:px-8";
+
   return (
     <div className="portfolio">
       <a className="skip-link" href="#track-content">Skip to case study</a>
-      <header className="mx-auto max-w-6xl px-5 pt-6 sm:px-8 sm:pt-10">
+      <header className={`mx-auto max-w-6xl pt-6 sm:pt-10 ${pagePadding}`}>
         <Link href="/#work" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-oak/30 px-5 py-2 text-sm font-semibold transition-colors hover:bg-plaster-dark dark:hover:bg-walnut-800">
           <span aria-hidden="true">&larr;</span> Back to Work
         </Link>
       </header>
-      <main id="track-content" tabIndex={-1} className="mx-auto max-w-6xl px-5 sm:px-8">
+      <main id="track-content" tabIndex={-1} className={`mx-auto max-w-6xl ${pagePadding}`}>
         <TrackPlayer key={study.slug} title={study.title} date={study.date} accent={study.accent} volume={index + 1} />
 
         <div className="border-t border-oak/30 pt-8">
-          <div className="mx-auto max-w-3xl space-y-8">
+          <ContentColumn className={isGrid ? "space-y-8" : "mx-auto max-w-3xl space-y-8"}>
             {(study.impact || study.link) && (
               <section aria-labelledby="track-impact">
                 <p className="mb-3 font-mono text-xs font-bold tracking-widest text-vermilion-hover uppercase dark:text-coral-light">Overview</p>
@@ -95,19 +102,7 @@ export default async function TrackPage({ params }: TrackPageProps) {
                     <div className="space-y-4 leading-relaxed text-walnut-700 dark:text-plaster/80">
                       {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     </div>
-                    {chapter.figures?.map((figure) => (
-                      <figure key={figure.images[0].src} className={figure.images.length > 1 ? "mt-6 lg:-mx-24" : "mt-6"}>
-                        <div className={figure.images.length > 1 ? `grid gap-4 ${figure.columns === 4 ? "grid-cols-2 sm:grid-cols-4" : figure.columns === 3 ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-2"}` : undefined}>
-                          {figure.images.map((image) => (
-                            <div key={image.src}>
-                              {image.label && <p className="mb-2 text-center font-mono text-xs font-bold tracking-widest text-walnut-700 uppercase dark:text-plaster/70">{image.label}</p>}
-                              <Image src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized={/\.(gif|svg)$/.test(image.src)} sizes={figure.images.length > 1 ? "(max-width: 640px) 90vw, 480px" : "(max-width: 768px) 90vw, 768px"} style={image.displayWidth ? { maxWidth: image.displayWidth } : undefined} className="mx-auto block h-auto w-full rounded-2xl shadow-[0_2px_8px_rgb(0_0_0/0.15)]" />
-                            </div>
-                          ))}
-                        </div>
-                        {figure.caption && <figcaption className="mt-3 text-center font-mono text-xs leading-relaxed text-walnut-700 dark:text-plaster/70">{figure.caption}</figcaption>}
-                      </figure>
-                    ))}
+                    <StoryFigures figures={chapter.figures} bleed={!isGrid} />
                   </article>
                 ))}
               </section>
@@ -119,31 +114,17 @@ export default async function TrackPage({ params }: TrackPageProps) {
                 </ul>
               </section>
             )}
+            {isGrid && <GridPlayground />}
             <section aria-labelledby="track-engineering">
               <h2 id="track-engineering" className="mb-4 font-serif text-xl font-bold">Skills &amp; Tools</h2>
               <ul className="flex flex-wrap gap-2">
                 {study.highlights.map((highlight) => <li key={highlight} className="rounded-full border border-oak/30 bg-plaster-dark px-3 py-2 font-mono text-xs dark:bg-walnut-800">{highlight}</li>)}
               </ul>
             </section>
-          </div>
+          </ContentColumn>
         </div>
 
-        <nav aria-label="More case studies" className="mt-16 flex flex-col gap-4 border-t border-oak/30 py-10 sm:mt-24 sm:flex-row sm:justify-between sm:py-14">
-          <Link href={`/work/${previousTrack.slug}`} rel="prev" className="group flex max-w-full items-center gap-4 rounded-3xl border border-oak/30 bg-plaster-dark px-6 py-5 text-left transition-colors hover:bg-walnut-800 hover:text-plaster dark:bg-walnut-800 dark:hover:bg-walnut-700">
-            <span aria-hidden="true" className="shrink-0 text-2xl">&larr;</span>
-            <span className="min-w-0">
-              <span className="block font-mono text-xs">Previous case study:</span>
-              <span className="mt-1 block font-serif text-xl font-bold sm:text-2xl">{previousTrack.title}</span>
-            </span>
-          </Link>
-          <Link href={`/work/${nextTrack.slug}`} rel="next" className="group flex max-w-full items-center justify-end sm:ml-auto gap-4 rounded-3xl border border-oak/30 bg-plaster-dark px-6 py-5 text-right transition-colors hover:bg-walnut-800 hover:text-plaster dark:bg-walnut-800 dark:hover:bg-walnut-700">
-            <span className="min-w-0">
-              <span className="block font-mono text-xs">Next case study:</span>
-              <span className="mt-1 block font-serif text-xl font-bold sm:text-2xl">{nextTrack.title}</span>
-            </span>
-            <span aria-hidden="true" className="shrink-0 text-2xl">&rarr;</span>
-          </Link>
-        </nav>
+        <CaseStudyNav previous={previousTrack} next={nextTrack} className="mt-16 sm:mt-24" />
       </main>
     </div>
   );
