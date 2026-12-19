@@ -1,0 +1,131 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import CaseStudyNav from "@/components/CaseStudyNav";
+import ContentGrid from "@/components/grid/ContentGrid";
+import GridPlayground from "@/components/grid/GridPlayground";
+import StoryFigures from "@/components/StoryFigures";
+import TrackPlayer from "@/components/TrackPlayer";
+import { caseStudies } from "@/data/caseStudies";
+
+type TrackPageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return caseStudies.map((study) => ({ slug: study.slug }));
+}
+
+function getStudy(slug: string) {
+  const study = caseStudies.find((record) => record.slug === slug);
+  if (!study) notFound();
+  return study;
+}
+
+export async function generateMetadata({ params }: TrackPageProps): Promise<Metadata> {
+  const study = getStudy((await params).slug);
+  return {
+    title: `${study.title} | Teryn Kum`,
+    description: study.summary,
+  };
+}
+
+export default async function TrackPage({ params }: TrackPageProps) {
+  const study = getStudy((await params).slug);
+  const index = caseStudies.indexOf(study);
+  const previousTrack = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length];
+  const nextTrack = caseStudies[(index + 1) % caseStudies.length];
+
+  const isGrid = study.layout === "grid";
+  const ContentColumn = isGrid ? ContentGrid : "div";
+  const pagePadding = isGrid ? "px-4" : "px-5 sm:px-8";
+
+  return (
+    <div className="portfolio">
+      <a className="skip-link" href="#track-content">Skip to case study</a>
+      <header className={`mx-auto max-w-6xl pt-6 sm:pt-10 ${pagePadding}`}>
+        <Link href="/#work" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-oak/30 px-5 py-2 text-sm font-semibold transition-colors hover:bg-plaster-dark dark:hover:bg-walnut-800">
+          <span aria-hidden="true">&larr;</span> Back to Work
+        </Link>
+      </header>
+      <main id="track-content" tabIndex={-1} className={`mx-auto max-w-6xl ${pagePadding}`}>
+        <TrackPlayer key={study.slug} title={study.title} date={study.date} accent={study.accent} volume={index + 1} />
+
+        <div className="border-t border-oak/30 pt-8">
+          <ContentColumn className={isGrid ? "space-y-8" : "mx-auto max-w-3xl space-y-8"}>
+            {(study.impact || study.link) && (
+              <section aria-labelledby="track-impact">
+                <p className="mb-3 font-mono text-xs font-bold tracking-widest text-vermilion-hover uppercase dark:text-coral-light">Overview</p>
+                <h2 id="track-impact" className="mb-5 font-serif text-2xl font-bold">Direct Impact</h2>
+                {study.impact?.stats && (
+                  <dl className="mb-6 grid gap-4 sm:grid-cols-2">
+                    {study.impact.stats.map((stat) => (
+                      <div key={stat.label} className="flex flex-col-reverse rounded-2xl border border-oak/30 p-5">
+                        <dt className="mt-1 text-sm text-walnut-700 dark:text-plaster/80">{stat.label}</dt>
+                        <dd className="font-serif text-4xl font-bold text-vermilion-hover dark:text-coral-light">{stat.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {study.impact && (
+                  <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-walnut-700 dark:text-plaster/80">
+                    {study.impact.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                )}
+                {study.link && (
+                  <a href={study.link.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-oak/30 px-5 py-2 text-sm font-semibold transition-colors hover:bg-plaster-dark dark:hover:bg-walnut-800">
+                    {study.link.label} <span aria-hidden="true">&#8599;</span><span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </section>
+            )}
+            <section aria-labelledby="track-brief">
+              <h2 id="track-brief" className="mb-4 font-serif text-3xl font-bold">{study.role ? "The Problem" : <>Project Challenge &amp; Brief</>}</h2>
+              <p className="leading-relaxed text-walnut-700 dark:text-plaster/80">{study.body}</p>
+            </section>
+            {study.role && (
+              <section aria-labelledby="track-role" className="rounded-3xl border border-oak/30 bg-plaster-dark p-6 dark:bg-walnut-800">
+                <h2 id="track-role" className="mb-2 font-serif text-2xl leading-snug font-bold">My Role</h2>
+                {study.role.title && (
+                  <p className="mb-3 font-mono text-sm font-bold tracking-widest text-vermilion-hover uppercase dark:text-coral-light">{study.role.title}</p>
+                )}
+                <p className="leading-relaxed">{study.role.summary}</p>
+              </section>
+            )}
+            {study.story ? (
+              <section aria-labelledby="track-story" className="space-y-12">
+                <h2 id="track-story" className="sr-only">The process</h2>
+                {study.story.map((chapter, chapterIndex) => (
+                  <article key={chapter.heading} aria-labelledby={`chapter-${chapterIndex}`}>
+                    <p className="mb-2 font-mono text-xs font-bold tracking-widest text-vermilion-hover uppercase dark:text-coral-light">{String(chapterIndex + 1).padStart(2, "0")}</p>
+                    <h3 id={`chapter-${chapterIndex}`} className="mb-4 font-serif text-2xl font-bold">{chapter.heading}</h3>
+                    <div className="space-y-4 leading-relaxed text-walnut-700 dark:text-plaster/80">
+                      {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    </div>
+                    <StoryFigures figures={chapter.figures} bleed={!isGrid} />
+                  </article>
+                ))}
+              </section>
+            ) : (
+              <section aria-labelledby="track-details" className="rounded-3xl border border-oak/30 bg-plaster-dark p-6 dark:bg-walnut-800">
+                <h2 id="track-details" className="mb-5 font-serif text-2xl leading-snug font-bold">{study.subtitle}</h2>
+                <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-walnut-700 dark:text-plaster/80">
+                  {study.details.map((detail) => <li key={detail}>{detail}</li>)}
+                </ul>
+              </section>
+            )}
+            {isGrid && <GridPlayground />}
+            <section aria-labelledby="track-engineering">
+              <h2 id="track-engineering" className="mb-4 font-serif text-xl font-bold">Skills &amp; Tools</h2>
+              <ul className="flex flex-wrap gap-2">
+                {study.highlights.map((highlight) => <li key={highlight} className="rounded-full border border-oak/30 bg-plaster-dark px-3 py-2 font-mono text-xs dark:bg-walnut-800">{highlight}</li>)}
+              </ul>
+            </section>
+          </ContentColumn>
+        </div>
+
+        <CaseStudyNav previous={previousTrack} next={nextTrack} className="mt-16 sm:mt-24" />
+      </main>
+    </div>
+  );
+}
