@@ -2,7 +2,7 @@
 
 import { Children, type ReactNode, useEffect, useId, useRef, useState } from "react";
 
-export default function WorkCarousel({ children }: { children: ReactNode }) {
+export default function WorkCarousel({ children, stacked = false }: { children: ReactNode; stacked?: boolean }) {
   const items = Children.toArray(children);
   const pages = Array.from({ length: Math.ceil(items.length / 3) }, (_, index) => items.slice(index * 3, index * 3 + 3));
   const [activePage, setActivePage] = useState(0);
@@ -25,6 +25,14 @@ export default function WorkCarousel({ children }: { children: ReactNode }) {
   const navigate = (page: number) => {
     trackRef.current?.scrollTo({ left: Math.max(0, Math.min(lastPage, page)) * trackRef.current.clientWidth });
   };
+
+  if (stacked) {
+    return (
+      <div role="region" aria-label="Case study collection" className="work-stacked-list">
+        {items}
+      </div>
+    );
+  }
 
   return (
     <div role="region" aria-label="Case study collection" aria-roledescription="carousel">

@@ -33,7 +33,7 @@ export default function CaseStudy({ volume, ...study }: CaseStudyProps) {
           </span>
           <span className="mt-3 flex items-center justify-between gap-2 px-1 font-mono text-xs text-plaster">
             <span className="uppercase">{study.category}</span>
-            <span className="shrink-0 font-bold text-coral-light group-hover:underline">PLAY TRACK <span aria-hidden="true">&rarr;</span></span>
+            <span className="shrink-0 font-bold text-coral-light group-hover:underline">VIEW STUDY <span aria-hidden="true">&rarr;</span></span>
           </span>
         </span>
       </Link>

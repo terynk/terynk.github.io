@@ -27,20 +27,8 @@ export default function HandmadePage() {
           {handmadePhotos.map((photo) => (
             <li key={photo.id}>
               <figure className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-oak/40 bg-plaster-dark dark:border-oak-soft/40 dark:bg-walnut-800">
-                {photo.src ? (
-                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 352px, (min-width: 640px) 45vw, 90vw" className="object-cover" />
-                ) : (
-                  <div role="img" aria-label={`${photo.craft} photo placeholder`} className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-walnut-700 dark:text-plaster/70">
-                    <svg className="h-12 w-12 opacity-60" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
-                      <rect x="5" y="7" width="38" height="34" rx="5" stroke="currentColor" strokeWidth="1.5" />
-                      <circle cx="16" cy="18" r="4" stroke="currentColor" strokeWidth="1.5" />
-                      <path d="m6 34 10-10 8 8 8-12 10 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span className="font-serif text-xl font-bold">Photo coming soon</span>
-                    <span className="font-mono text-xs">{photo.craft}</span>
-                  </div>
-                )}
-                <figcaption className="sr-only">{photo.craft}{photo.src ? "" : " photo placeholder"}</figcaption>
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 352px, (min-width: 640px) 45vw, 90vw" className="object-cover" />
+                <figcaption className="sr-only">{photo.craft}</figcaption>
               </figure>
             </li>
           ))}

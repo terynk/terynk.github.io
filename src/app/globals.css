@@ -6,6 +6,7 @@
   --font-sans: var(--font-jakarta);
   --font-serif: var(--font-fraunces);
   --font-syne: var(--font-syne);
+  --font-hand: var(--font-caveat);
   --color-walnut-900: #1f120d;
   --color-walnut-800: #2a1a14;
   --color-walnut-700: #3d261e;
@@ -165,6 +166,24 @@ button { cursor: pointer; }
 }
 .work-carousel-track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--color-oak) var(--card-bg); }
 .work-carousel-track:focus-visible { outline: 3px solid var(--color-warmblue); outline-offset: 4px; }
+/* Open envelope seen from the back: flap and inside sit behind the letter; folded pocket flaps sit in front. */
+/* Body and open flap are teak like the bookcase cabinet (the evening glow tints both); inside follows the shelf interior; letter and stripe gaps use the plant pot's plaster-muted. */
+.envelope { --envelope-cream: var(--color-plaster-muted); --gnrc-color-stroke-neutral-loud: var(--color-walnut-800); --gnrc-color-background-neutral-soft: var(--color-teak); --gnrc-color-background-brand-loud: var(--color-vermilion); --gnrc-color-background-brand-subtle: var(--color-coral); }
+[data-theme="evening"] .envelope { --gnrc-color-stroke-neutral-loud: var(--color-teak-dark); }
+.envelope-paper, .envelope-flap { fill: var(--gnrc-color-background-neutral-soft); }
+.envelope-stripe-gap { fill: var(--envelope-cream); }
+.envelope-stripe-loud { fill: var(--gnrc-color-background-brand-loud); }
+.envelope-stripe-subtle { fill: var(--gnrc-color-background-brand-subtle); }
+.envelope-fold { stroke: rgb(31 18 13 / .45); stroke-width: 1; stroke-linejoin: round; }
+.envelope-inside { fill: var(--color-teak-dark); }
+.envelope-letter {
+  background: linear-gradient(rgb(31 18 13 / .08) 1px, transparent 1px) 0 0 / 100% 1.75rem, var(--envelope-cream);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .envelope-letter { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .envelope:hover .envelope-letter, .envelope:focus-within .envelope-letter { transform: translateY(-5%); }
+}
+.work-stacked-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .work-carousel-page { display: grid; flex: 0 0 100%; min-width: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 2rem; padding: 1rem 2.5rem 3rem 1rem; scroll-snap-align: start; scroll-snap-stop: always; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg-color); }
@@ -178,10 +197,11 @@ button { cursor: pointer; }
   .room-hanging-plant { right: .75rem; width: 5rem; opacity: .65; }
 }
 @media (max-width: 63.99rem) {
-  .living-room-hero { min-height: auto; padding: 10rem 1.25rem 16rem; }
+  /* Bottom padding clears the floor plant: 6.5rem wide × 725/320 tall + 3rem offset ≈ 17.7rem. */
+  .living-room-hero { min-height: auto; padding: 10rem 1.25rem 19rem; }
   .living-room-copy { gap: 1.5rem; }
   .living-room-title { font-size: clamp(2.25rem, 7vw, 3.5rem); }
-  .room-floor-plant { width: 7rem; bottom: 3rem; left: .5rem; }
+  .room-floor-plant { width: 6.5rem; bottom: 3rem; left: .5rem; }
   .room-bookcase { width: 10rem; right: .5rem; bottom: 3rem; }
 }
 

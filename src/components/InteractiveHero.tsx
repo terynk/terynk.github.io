@@ -21,7 +21,7 @@ export default function InteractiveHero() {
           {[
             { value: "Fluent", label: "Microsoft UX Engineer", color: "text-vermilion" },
             { value: "\u201924", label: "UC Irvine Graduate", color: "text-warmblue dark:text-warmblue-light" },
-            { value: "45+", label: "Components Tested", color: "text-oak dark:text-oak-soft" },
+            { value: "3,000+", label: "Figma Community Users", color: "text-oak dark:text-oak-soft" },
           ].map((metric) => (
             <div key={metric.label}>
               <p className={`font-serif text-3xl font-bold ${metric.color}`}>{metric.value}</p>

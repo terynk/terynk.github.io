@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { Caveat, Fraunces, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,6 +17,12 @@ const fraunces = Fraunces({
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
   display: "swap",
 });
@@ -40,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }
         ` }} />
       </head>
-      <body className={`${fraunces.variable} ${jakarta.variable} ${syne.variable}`}>{children}</body>
+      <body className={`${fraunces.variable} ${jakarta.variable} ${syne.variable} ${caveat.variable}`}>{children}</body>
     </html>
   );
 }
